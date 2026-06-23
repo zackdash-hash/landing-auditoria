@@ -1,0 +1,1861 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Auditoría Estratégica Gratuita — Isaac Salazar</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    /* ============================================================
+       RESET & BASE — !important en tipografía y colores
+    ============================================================ */
+    *, *::before, *::after {
+      box-sizing: border-box !important;
+      margin: 0 !important;
+      padding: 0 !important;
+    }
+
+    :root {
+      --bg:        #0F0C29;
+      --bg-card:   #1a1640;
+      --bg-card2:  #221a4d;
+      --border:    #302B63;
+      --accent:    #6C63FF;
+      --accent-lt: #A78BFA;
+      --white:     #FFFFFF;
+      --muted:     #B8B5D0;
+      --green:     #4ade80;
+      --red:       #f87171;
+      --font-h:    'Bebas Neue', sans-serif;
+      --font-b:    'Inter', sans-serif;
+      /* toggle button */
+      --toggle-bg:    rgba(255,255,255,0.08);
+      --toggle-border: rgba(255,255,255,0.15);
+      --toggle-color:  #B8B5D0;
+    }
+
+    /* ============================================================
+       LIGHT MODE — override variables
+    ============================================================ */
+    html.light {
+      --bg:        #F4F2FF !important;
+      --bg-card:   #FFFFFF !important;
+      --bg-card2:  #EDE9FF !important;
+      --border:    #D4CFFE !important;
+      --accent:    #5B52E8 !important;
+      --accent-lt: #6C63FF !important;
+      --white:     #1A1535 !important;
+      --muted:     #5A5480 !important;
+      --green:     #16a34a !important;
+      --red:       #dc2626 !important;
+      --toggle-bg:    rgba(0,0,0,0.05) !important;
+      --toggle-border: rgba(0,0,0,0.12) !important;
+      --toggle-color:  #5A5480 !important;
+    }
+
+    /* Form inputs — light mode fix for hardcoded rgba */
+    html.light .form-group input,
+    html.light .form-group select,
+    html.light .form-group textarea {
+      background: rgba(0,0,0,0.03) !important;
+    }
+
+    html.light .form-group input:focus,
+    html.light .form-group select:focus,
+    html.light .form-group textarea:focus {
+      background: rgba(91,82,232,0.05) !important;
+    }
+
+    html.light body::before {
+      background:
+        radial-gradient(ellipse 60% 40% at 20% 10%, rgba(108,99,255,0.06) 0%, transparent 70%),
+        radial-gradient(ellipse 50% 35% at 80% 80%, rgba(91,82,232,0.04) 0%, transparent 70%) !important;
+    }
+
+    html.light .resultado-box {
+      background: rgba(220,38,38,0.06) !important;
+    }
+
+    html.light .hormozi-banner {
+      background: linear-gradient(135deg, rgba(91,82,232,0.08), rgba(108,99,255,0.05)) !important;
+    }
+
+    html.light .cta-final {
+      background: linear-gradient(135deg, rgba(91,82,232,0.06) 0%, rgba(108,99,255,0.04) 100%) !important;
+    }
+
+    html.light .hero-eyebrow {
+      background: rgba(91,82,232,0.08) !important;
+      border-color: rgba(91,82,232,0.2) !important;
+    }
+
+    html.light .pill {
+      background: rgba(91,82,232,0.08) !important;
+      border-color: rgba(91,82,232,0.2) !important;
+    }
+
+    html.light .tag {
+      background: rgba(91,82,232,0.07) !important;
+      border-color: rgba(91,82,232,0.18) !important;
+    }
+
+    html.light .cliente-item {
+      background: rgba(91,82,232,0.04) !important;
+    }
+
+    html.light .form-group select {
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%235B52E8' stroke-width='2' fill='none' stroke-linecap='round'/%3E%3C/svg%3E") !important;
+      background-repeat: no-repeat !important;
+      background-position: right 1rem center !important;
+    }
+
+    html.light .form-card {
+      box-shadow: 0 4px 40px rgba(91,82,232,0.1) !important;
+    }
+
+    /* ============================================================
+       THEME TOGGLE BUTTON
+    ============================================================ */
+    #theme-toggle {
+      position: fixed !important;
+      top: 1.2rem !important;
+      right: 1.5rem !important;
+      z-index: 9999 !important;
+      display: flex !important;
+      align-items: center !important;
+      gap: 0.5rem !important;
+      background: var(--toggle-bg) !important;
+      border: 1.5px solid var(--toggle-border) !important;
+      border-radius: 999px !important;
+      padding: 0.45rem 1rem !important;
+      cursor: pointer !important;
+      backdrop-filter: blur(12px) !important;
+      -webkit-backdrop-filter: blur(12px) !important;
+      transition: background 0.25s, border-color 0.25s, transform 0.2s !important;
+      font-family: var(--font-b) !important;
+      font-size: 0.8rem !important;
+      font-weight: 600 !important;
+      color: var(--toggle-color) !important;
+      letter-spacing: 0.04em !important;
+    }
+
+    #theme-toggle:hover {
+      transform: scale(1.04) !important;
+      border-color: var(--accent) !important;
+    }
+
+    #theme-toggle .toggle-icon {
+      font-size: 1rem !important;
+      line-height: 1 !important;
+      transition: transform 0.4s ease !important;
+    }
+
+    #theme-toggle:hover .toggle-icon {
+      transform: rotate(20deg) !important;
+    }
+
+    /* smooth global color transition */
+    body, body * {
+      transition:
+        background-color 0.3s ease,
+        border-color 0.3s ease,
+        color 0.3s ease,
+        box-shadow 0.3s ease !important;
+    }
+
+    html {
+      scroll-behavior: smooth !important;
+    }
+
+    body {
+      background-color: var(--bg) !important;
+      color: var(--white) !important;
+      font-family: var(--font-b) !important;
+      font-size: 16px !important;
+      line-height: 1.6 !important;
+      overflow-x: hidden !important;
+    }
+
+    /* ============================================================
+       TYPOGRAPHY — !important
+    ============================================================ */
+    h1, h2, h3, h4, h5, h6 {
+      font-family: var(--font-h) !important;
+      color: var(--white) !important;
+      line-height: 1.1 !important;
+      letter-spacing: 0.03em !important;
+    }
+
+    p, li, label, span, a, blockquote {
+      font-family: var(--font-b) !important;
+      color: var(--muted) !important;
+    }
+
+    a { text-decoration: none !important; }
+
+    strong {
+      color: var(--white) !important;
+      font-weight: 600 !important;
+    }
+
+    /* ============================================================
+       LAYOUT HELPERS
+    ============================================================ */
+    .container {
+      max-width: 1100px !important;
+      margin-inline: auto !important;
+      padding-inline: 1.5rem !important;
+    }
+
+    .section {
+      padding: 6rem 0 !important;
+      position: relative !important;
+    }
+
+    .section-label {
+      font-family: var(--font-b) !important;
+      font-size: 0.75rem !important;
+      font-weight: 600 !important;
+      letter-spacing: 0.15em !important;
+      text-transform: uppercase !important;
+      color: var(--accent) !important;
+      display: block !important;
+      margin-bottom: 0.75rem !important;
+    }
+
+    .section-title {
+      font-family: var(--font-h) !important;
+      font-size: clamp(2rem, 5vw, 3.5rem) !important;
+      color: var(--white) !important;
+      margin-bottom: 1.5rem !important;
+    }
+
+    .section-subtitle {
+      font-size: 1.1rem !important;
+      color: var(--muted) !important;
+      max-width: 680px !important;
+      line-height: 1.7 !important;
+    }
+
+    /* ============================================================
+       DIVIDER
+    ============================================================ */
+    .divider {
+      border: none !important;
+      height: 1px !important;
+      background: linear-gradient(90deg, transparent, var(--border), transparent) !important;
+      margin: 0 !important;
+    }
+
+    /* ============================================================
+       BUTTONS
+    ============================================================ */
+    .btn {
+      display: inline-flex !important;
+      align-items: center !important;
+      gap: 0.5rem !important;
+      padding: 0.9rem 2rem !important;
+      border-radius: 8px !important;
+      font-family: var(--font-b) !important;
+      font-size: 1rem !important;
+      font-weight: 600 !important;
+      cursor: pointer !important;
+      transition: transform 0.2s, box-shadow 0.2s, opacity 0.2s !important;
+      border: none !important;
+      text-decoration: none !important;
+    }
+
+    .btn:hover {
+      transform: translateY(-2px) !important;
+      opacity: 0.92 !important;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--accent), var(--accent-lt)) !important;
+      color: var(--white) !important;
+      box-shadow: 0 4px 20px rgba(108,99,255,0.4) !important;
+    }
+
+    .btn-primary:hover {
+      box-shadow: 0 8px 30px rgba(108,99,255,0.6) !important;
+    }
+
+    .btn-ghost {
+      background: transparent !important;
+      color: var(--accent-lt) !important;
+      border: 1.5px solid var(--border) !important;
+    }
+
+    .btn-ghost:hover {
+      border-color: var(--accent) !important;
+      color: var(--white) !important;
+    }
+
+    /* ============================================================
+       NOISE / GRADIENT OVERLAY (decorativo)
+    ============================================================ */
+    body::before {
+      content: '' !important;
+      position: fixed !important;
+      inset: 0 !important;
+      background:
+        radial-gradient(ellipse 60% 40% at 20% 10%, rgba(108,99,255,0.08) 0%, transparent 70%),
+        radial-gradient(ellipse 50% 35% at 80% 80%, rgba(167,139,250,0.06) 0%, transparent 70%) !important;
+      pointer-events: none !important;
+      z-index: 0 !important;
+    }
+
+    .section, .hero { position: relative !important; z-index: 1 !important; }
+
+    /* ============================================================
+       SCROLL ANIMATION
+    ============================================================ */
+    .fade-up {
+      opacity: 0 !important;
+      transform: translateY(30px) !important;
+      transition: opacity 0.6s ease, transform 0.6s ease !important;
+    }
+
+    .fade-up.visible {
+      opacity: 1 !important;
+      transform: translateY(0) !important;
+    }
+
+    /* ============================================================
+       HERO
+    ============================================================ */
+    .hero {
+      min-height: 100vh !important;
+      display: flex !important;
+      align-items: center !important;
+      padding: 7rem 0 5rem !important;
+      position: relative !important;
+      z-index: 1 !important;
+      overflow: hidden !important;
+    }
+
+    .hero::after {
+      content: '' !important;
+      position: absolute !important;
+      bottom: 0 !important;
+      left: 0 !important;
+      right: 0 !important;
+      height: 1px !important;
+      background: linear-gradient(90deg, transparent, var(--border), transparent) !important;
+    }
+
+    .hero-eyebrow {
+      display: inline-flex !important;
+      align-items: center !important;
+      gap: 0.5rem !important;
+      background: rgba(108,99,255,0.12) !important;
+      border: 1px solid rgba(108,99,255,0.3) !important;
+      border-radius: 999px !important;
+      padding: 0.4rem 1rem !important;
+      font-size: 0.8rem !important;
+      font-weight: 500 !important;
+      color: var(--accent-lt) !important;
+      margin-bottom: 2rem !important;
+    }
+
+    .hero-eyebrow .dot {
+      width: 7px !important;
+      height: 7px !important;
+      border-radius: 50% !important;
+      background: var(--green) !important;
+      box-shadow: 0 0 6px var(--green) !important;
+      animation: pulse 2s infinite !important;
+      display: inline-block !important;
+    }
+
+    @keyframes pulse {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.4; }
+    }
+
+    .hero h1 {
+      font-size: clamp(2.8rem, 7vw, 5.5rem) !important;
+      line-height: 1.0 !important;
+      margin-bottom: 1.5rem !important;
+      color: var(--white) !important;
+    }
+
+    .hero h1 .accent {
+      background: linear-gradient(135deg, var(--accent), var(--accent-lt)) !important;
+      -webkit-background-clip: text !important;
+      -webkit-text-fill-color: transparent !important;
+      background-clip: text !important;
+    }
+
+    .hero-sub {
+      font-size: 1.15rem !important;
+      color: var(--muted) !important;
+      max-width: 620px !important;
+      line-height: 1.7 !important;
+      margin-bottom: 2.5rem !important;
+    }
+
+    .hero-benefits {
+      list-style: none !important;
+      display: flex !important;
+      flex-direction: column !important;
+      gap: 0.6rem !important;
+      margin-bottom: 2.5rem !important;
+    }
+
+    .hero-benefits li {
+      font-size: 0.95rem !important;
+      color: var(--muted) !important;
+      display: flex !important;
+      align-items: center !important;
+      gap: 0.6rem !important;
+    }
+
+    .hero-benefits li::before {
+      content: '✓' !important;
+      color: var(--green) !important;
+      font-weight: 700 !important;
+      font-size: 0.9rem !important;
+      flex-shrink: 0 !important;
+    }
+
+    .hero-ctas {
+      display: flex !important;
+      gap: 1rem !important;
+      flex-wrap: wrap !important;
+    }
+
+    /* BG glow */
+    .hero-glow {
+      position: absolute !important;
+      top: -10% !important;
+      right: -15% !important;
+      width: 600px !important;
+      height: 600px !important;
+      border-radius: 50% !important;
+      background: radial-gradient(circle, rgba(108,99,255,0.15) 0%, transparent 70%) !important;
+      pointer-events: none !important;
+    }
+
+    /* ============================================================
+       SECTION 2 — EL PROBLEMA
+    ============================================================ */
+    .problema-grid {
+      display: grid !important;
+      grid-template-columns: 1fr 1fr !important;
+      gap: 3rem !important;
+      align-items: start !important;
+      margin-top: 3rem !important;
+    }
+
+    .problema-list {
+      list-style: none !important;
+      display: flex !important;
+      flex-direction: column !important;
+      gap: 0.85rem !important;
+    }
+
+    .problema-list li {
+      font-size: 1rem !important;
+      color: var(--muted) !important;
+      padding-left: 1.4rem !important;
+      position: relative !important;
+    }
+
+    .problema-list li::before {
+      content: '→' !important;
+      position: absolute !important;
+      left: 0 !important;
+      color: var(--red) !important;
+      font-weight: 700 !important;
+    }
+
+    .blockquote {
+      border-left: 3px solid var(--accent) !important;
+      padding-left: 1.5rem !important;
+      margin-top: 2rem !important;
+    }
+
+    .blockquote p {
+      font-size: 1.2rem !important;
+      font-style: italic !important;
+      color: var(--white) !important;
+      line-height: 1.6 !important;
+    }
+
+    /* ============================================================
+       SECTION 3 — COSTO DE NO HACER NADA
+    ============================================================ */
+    .costo-grid {
+      display: grid !important;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)) !important;
+      gap: 1.25rem !important;
+      margin-top: 3rem !important;
+    }
+
+    .costo-card {
+      background: linear-gradient(145deg, var(--bg-card), var(--bg-card2)) !important;
+      border: 1px solid var(--border) !important;
+      border-radius: 12px !important;
+      padding: 1.5rem !important;
+      transition: border-color 0.3s, transform 0.3s !important;
+    }
+
+    .costo-card:hover {
+      border-color: var(--accent) !important;
+      transform: translateY(-4px) !important;
+    }
+
+    .costo-card .costo-area {
+      font-family: var(--font-b) !important;
+      font-size: 0.7rem !important;
+      font-weight: 700 !important;
+      letter-spacing: 0.12em !important;
+      text-transform: uppercase !important;
+      color: var(--accent) !important;
+      margin-bottom: 0.5rem !important;
+    }
+
+    .costo-card h4 {
+      font-family: var(--font-h) !important;
+      font-size: 1.3rem !important;
+      color: var(--white) !important;
+      margin-bottom: 0.5rem !important;
+    }
+
+    .costo-card p {
+      font-size: 0.9rem !important;
+      color: var(--muted) !important;
+      line-height: 1.5 !important;
+    }
+
+    .resultado-box {
+      margin-top: 2.5rem !important;
+      background: rgba(248,113,113,0.08) !important;
+      border: 1px solid rgba(248,113,113,0.25) !important;
+      border-radius: 12px !important;
+      padding: 1.5rem 2rem !important;
+      display: flex !important;
+      gap: 2rem !important;
+      flex-wrap: wrap !important;
+    }
+
+    .resultado-box span {
+      font-family: var(--font-h) !important;
+      font-size: 1.4rem !important;
+      color: var(--red) !important;
+      letter-spacing: 0.04em !important;
+    }
+
+    /* ============================================================
+       SECTION 4 — PROMESA
+    ============================================================ */
+    .promesa-cols {
+      display: grid !important;
+      grid-template-columns: 1fr 1fr !important;
+      gap: 3rem !important;
+      margin-top: 3rem !important;
+      align-items: start !important;
+    }
+
+    .tech-pills {
+      display: flex !important;
+      flex-wrap: wrap !important;
+      gap: 0.6rem !important;
+      margin-bottom: 2rem !important;
+    }
+
+    .pill {
+      background: rgba(108,99,255,0.12) !important;
+      border: 1px solid rgba(108,99,255,0.3) !important;
+      border-radius: 999px !important;
+      padding: 0.35rem 0.9rem !important;
+      font-size: 0.85rem !important;
+      color: var(--accent-lt) !important;
+      font-family: var(--font-b) !important;
+    }
+
+    .check-list {
+      list-style: none !important;
+      display: flex !important;
+      flex-direction: column !important;
+      gap: 0.7rem !important;
+    }
+
+    .check-list li {
+      font-size: 1rem !important;
+      color: var(--muted) !important;
+      display: flex !important;
+      align-items: center !important;
+      gap: 0.6rem !important;
+    }
+
+    .check-list li::before {
+      content: '✓' !important;
+      color: var(--green) !important;
+      font-weight: 700 !important;
+      flex-shrink: 0 !important;
+    }
+
+    /* ============================================================
+       SECTION 5 — PROCESO
+    ============================================================ */
+    .proceso-steps {
+      display: flex !important;
+      flex-direction: column !important;
+      gap: 0 !important;
+      margin-top: 3rem !important;
+      position: relative !important;
+    }
+
+    .proceso-steps::before {
+      content: '' !important;
+      position: absolute !important;
+      left: 28px !important;
+      top: 0 !important;
+      bottom: 0 !important;
+      width: 2px !important;
+      background: linear-gradient(180deg, var(--accent), transparent) !important;
+    }
+
+    .paso {
+      display: grid !important;
+      grid-template-columns: 60px 1fr !important;
+      gap: 1.5rem !important;
+      padding: 2rem 0 !important;
+      position: relative !important;
+    }
+
+    .paso:not(:last-child) {
+      border-bottom: 1px solid var(--border) !important;
+    }
+
+    .paso-num {
+      width: 56px !important;
+      height: 56px !important;
+      border-radius: 50% !important;
+      background: linear-gradient(135deg, var(--accent), var(--accent-lt)) !important;
+      display: flex !important;
+      align-items: center !important;
+      justify-content: center !important;
+      font-family: var(--font-h) !important;
+      font-size: 1.4rem !important;
+      color: var(--white) !important;
+      flex-shrink: 0 !important;
+      position: relative !important;
+      z-index: 2 !important;
+      box-shadow: 0 0 20px rgba(108,99,255,0.3) !important;
+    }
+
+    .paso-content h3 {
+      font-family: var(--font-h) !important;
+      font-size: 1.6rem !important;
+      color: var(--white) !important;
+      margin-bottom: 0.75rem !important;
+    }
+
+    .paso-content p, .paso-content li {
+      font-size: 0.95rem !important;
+      color: var(--muted) !important;
+      line-height: 1.7 !important;
+    }
+
+    .paso-list {
+      list-style: none !important;
+      display: flex !important;
+      flex-direction: column !important;
+      gap: 0.4rem !important;
+      margin-top: 0.5rem !important;
+    }
+
+    .paso-list li::before {
+      content: '·  ' !important;
+      color: var(--accent) !important;
+    }
+
+    .nota-paso {
+      margin-top: 0.75rem !important;
+      font-style: italic !important;
+      color: var(--accent-lt) !important;
+      font-size: 0.9rem !important;
+    }
+
+    /* ============================================================
+       SECTION 6 — OFERTA
+    ============================================================ */
+    .oferta-grid {
+      display: grid !important;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)) !important;
+      gap: 1.5rem !important;
+      margin-top: 3rem !important;
+    }
+
+    .oferta-card {
+      background: linear-gradient(145deg, var(--bg-card), var(--bg-card2)) !important;
+      border: 1px solid var(--border) !important;
+      border-radius: 16px !important;
+      padding: 2rem !important;
+      transition: border-color 0.3s, transform 0.3s, box-shadow 0.3s !important;
+      position: relative !important;
+      overflow: hidden !important;
+    }
+
+    .oferta-card::before {
+      content: '' !important;
+      position: absolute !important;
+      top: 0 !important;
+      left: 0 !important;
+      right: 0 !important;
+      height: 3px !important;
+      background: linear-gradient(90deg, var(--accent), var(--accent-lt)) !important;
+      opacity: 0 !important;
+      transition: opacity 0.3s !important;
+    }
+
+    .oferta-card:hover {
+      border-color: var(--accent) !important;
+      transform: translateY(-6px) !important;
+      box-shadow: 0 12px 40px rgba(108,99,255,0.2) !important;
+    }
+
+    .oferta-card:hover::before {
+      opacity: 1 !important;
+    }
+
+    .oferta-icon {
+      font-size: 2rem !important;
+      margin-bottom: 1rem !important;
+      display: block !important;
+    }
+
+    .oferta-card h3 {
+      font-family: var(--font-h) !important;
+      font-size: 1.4rem !important;
+      color: var(--white) !important;
+      margin-bottom: 0.75rem !important;
+    }
+
+    .oferta-card p {
+      font-size: 0.9rem !important;
+      color: var(--muted) !important;
+      margin-bottom: 1rem !important;
+      line-height: 1.6 !important;
+    }
+
+    .oferta-tags {
+      display: flex !important;
+      flex-wrap: wrap !important;
+      gap: 0.4rem !important;
+      margin-bottom: 1rem !important;
+    }
+
+    .tag {
+      font-size: 0.75rem !important;
+      color: var(--accent-lt) !important;
+      background: rgba(108,99,255,0.1) !important;
+      border: 1px solid rgba(108,99,255,0.2) !important;
+      border-radius: 4px !important;
+      padding: 0.2rem 0.5rem !important;
+      font-family: var(--font-b) !important;
+    }
+
+    .oferta-tagline {
+      font-size: 0.85rem !important;
+      font-style: italic !important;
+      color: var(--accent-lt) !important;
+      line-height: 1.4 !important;
+      border-top: 1px solid var(--border) !important;
+      padding-top: 0.75rem !important;
+      margin-top: 0.5rem !important;
+    }
+
+    /* ============================================================
+       SECTION 7 — DIFERENCIADOR
+    ============================================================ */
+    .dif-box {
+      background: linear-gradient(145deg, var(--bg-card), var(--bg-card2)) !important;
+      border: 1px solid var(--border) !important;
+      border-radius: 16px !important;
+      padding: 3rem !important;
+      max-width: 720px !important;
+      margin: 3rem auto 0 !important;
+      text-align: center !important;
+    }
+
+    .dif-box p {
+      font-size: 1.05rem !important;
+      color: var(--muted) !important;
+      line-height: 1.7 !important;
+      margin-bottom: 1.5rem !important;
+    }
+
+    .impact-phrase {
+      font-family: var(--font-h) !important;
+      font-size: clamp(1.5rem, 3.5vw, 2.2rem) !important;
+      background: linear-gradient(135deg, var(--accent), var(--accent-lt)) !important;
+      -webkit-background-clip: text !important;
+      -webkit-text-fill-color: transparent !important;
+      background-clip: text !important;
+      line-height: 1.2 !important;
+      display: block !important;
+      margin-top: 1.5rem !important;
+    }
+
+    /* ============================================================
+       SECTION 8 — PERFIL CLIENTE
+    ============================================================ */
+    .cliente-grid {
+      display: grid !important;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)) !important;
+      gap: 1rem !important;
+      margin-top: 3rem !important;
+    }
+
+    .cliente-item {
+      display: flex !important;
+      align-items: flex-start !important;
+      gap: 0.75rem !important;
+      background: rgba(108,99,255,0.05) !important;
+      border: 1px solid var(--border) !important;
+      border-radius: 10px !important;
+      padding: 1.25rem !important;
+      transition: border-color 0.3s !important;
+    }
+
+    .cliente-item:hover {
+      border-color: var(--accent) !important;
+    }
+
+    .cliente-check {
+      color: var(--green) !important;
+      font-size: 1.1rem !important;
+      font-weight: 700 !important;
+      flex-shrink: 0 !important;
+      margin-top: 0.1rem !important;
+    }
+
+    .cliente-item p {
+      font-size: 0.95rem !important;
+      color: var(--muted) !important;
+      line-height: 1.5 !important;
+    }
+
+    /* ============================================================
+       SECTION 9 — FAQ
+    ============================================================ */
+    .faq-list {
+      max-width: 720px !important;
+      margin: 3rem auto 0 !important;
+      display: flex !important;
+      flex-direction: column !important;
+      gap: 0 !important;
+    }
+
+    .faq-item {
+      border-bottom: 1px solid var(--border) !important;
+    }
+
+    .faq-trigger {
+      width: 100% !important;
+      background: transparent !important;
+      border: none !important;
+      text-align: left !important;
+      padding: 1.4rem 0 !important;
+      cursor: pointer !important;
+      display: flex !important;
+      justify-content: space-between !important;
+      align-items: center !important;
+      gap: 1rem !important;
+    }
+
+    .faq-trigger span {
+      font-family: var(--font-b) !important;
+      font-size: 1rem !important;
+      font-weight: 600 !important;
+      color: var(--white) !important;
+      line-height: 1.4 !important;
+    }
+
+    .faq-icon {
+      width: 24px !important;
+      height: 24px !important;
+      border-radius: 50% !important;
+      border: 1.5px solid var(--border) !important;
+      display: flex !important;
+      align-items: center !important;
+      justify-content: center !important;
+      flex-shrink: 0 !important;
+      font-size: 1rem !important;
+      color: var(--accent) !important;
+      transition: transform 0.3s, border-color 0.3s !important;
+      font-family: var(--font-b) !important;
+    }
+
+    .faq-item.open .faq-icon {
+      transform: rotate(45deg) !important;
+      border-color: var(--accent) !important;
+    }
+
+    .faq-body {
+      max-height: 0 !important;
+      overflow: hidden !important;
+      transition: max-height 0.35s ease, padding 0.35s ease !important;
+    }
+
+    .faq-item.open .faq-body {
+      max-height: 200px !important;
+    }
+
+    .faq-body p {
+      font-size: 0.95rem !important;
+      color: var(--muted) !important;
+      padding-bottom: 1.25rem !important;
+      line-height: 1.7 !important;
+    }
+
+    /* ============================================================
+       SECTION 10 — CTA FINAL + FORMULARIO
+    ============================================================ */
+    .cta-final {
+      background: linear-gradient(135deg, rgba(108,99,255,0.08) 0%, rgba(167,139,250,0.05) 100%) !important;
+      border-top: 1px solid var(--border) !important;
+      padding: 7rem 0 !important;
+    }
+
+    .cta-final-inner {
+      text-align: center !important;
+      max-width: 680px !important;
+      margin: 0 auto 4rem !important;
+    }
+
+    .cta-final-inner h2 {
+      font-size: clamp(2rem, 5vw, 3.5rem) !important;
+      color: var(--white) !important;
+      margin-bottom: 1.25rem !important;
+    }
+
+    .cta-final-inner p {
+      font-size: 1.05rem !important;
+      color: var(--muted) !important;
+      line-height: 1.7 !important;
+      margin-bottom: 1.5rem !important;
+    }
+
+    .cta-checks {
+      display: flex !important;
+      flex-wrap: wrap !important;
+      gap: 0.75rem 1.5rem !important;
+      justify-content: center !important;
+      margin-bottom: 2.5rem !important;
+    }
+
+    .cta-checks span {
+      font-size: 0.9rem !important;
+      color: var(--muted) !important;
+      display: flex !important;
+      align-items: center !important;
+      gap: 0.4rem !important;
+    }
+
+    .cta-checks span::before {
+      content: '✓' !important;
+      color: var(--green) !important;
+      font-weight: 700 !important;
+    }
+
+    /* FORM */
+    .form-card {
+      background: linear-gradient(145deg, var(--bg-card), var(--bg-card2)) !important;
+      border: 1px solid var(--border) !important;
+      border-radius: 20px !important;
+      padding: 3rem !important;
+      max-width: 600px !important;
+      margin: 0 auto !important;
+    }
+
+    .form-title {
+      font-family: var(--font-h) !important;
+      font-size: 1.8rem !important;
+      color: var(--white) !important;
+      margin-bottom: 0.5rem !important;
+      text-align: center !important;
+    }
+
+    .form-sub {
+      font-size: 0.9rem !important;
+      color: var(--muted) !important;
+      text-align: center !important;
+      margin-bottom: 2rem !important;
+    }
+
+    .form-group {
+      display: flex !important;
+      flex-direction: column !important;
+      gap: 0.4rem !important;
+      margin-bottom: 1.25rem !important;
+    }
+
+    .form-group label {
+      font-size: 0.85rem !important;
+      font-weight: 600 !important;
+      color: var(--muted) !important;
+      letter-spacing: 0.05em !important;
+    }
+
+    .form-group input,
+    .form-group select,
+    .form-group textarea {
+      background: rgba(255,255,255,0.04) !important;
+      border: 1.5px solid var(--border) !important;
+      border-radius: 8px !important;
+      padding: 0.8rem 1rem !important;
+      font-family: var(--font-b) !important;
+      font-size: 0.95rem !important;
+      color: var(--white) !important;
+      outline: none !important;
+      transition: border-color 0.2s, background 0.2s !important;
+      width: 100% !important;
+      -webkit-appearance: none !important;
+      appearance: none !important;
+    }
+
+    .form-group select {
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%236C63FF' stroke-width='2' fill='none' stroke-linecap='round'/%3E%3C/svg%3E") !important;
+      background-repeat: no-repeat !important;
+      background-position: right 1rem center !important;
+      padding-right: 2.5rem !important;
+    }
+
+    .form-group select option {
+      background: var(--bg-card) !important;
+      color: var(--white) !important;
+    }
+
+    .form-group input:focus,
+    .form-group select:focus,
+    .form-group textarea:focus {
+      border-color: var(--accent) !important;
+      background: rgba(108,99,255,0.06) !important;
+    }
+
+    .form-group input::placeholder,
+    .form-group textarea::placeholder {
+      color: rgba(184,181,208,0.4) !important;
+    }
+
+    .form-group textarea {
+      resize: vertical !important;
+      min-height: 100px !important;
+    }
+
+    .form-row {
+      display: grid !important;
+      grid-template-columns: 1fr 1fr !important;
+      gap: 1rem !important;
+    }
+
+    .form-submit {
+      width: 100% !important;
+      padding: 1rem !important;
+      font-size: 1.05rem !important;
+      margin-top: 0.5rem !important;
+    }
+
+    .form-note {
+      font-size: 0.78rem !important;
+      color: var(--muted) !important;
+      text-align: center !important;
+      margin-top: 1rem !important;
+      opacity: 0.7 !important;
+    }
+
+    #form-success {
+      display: none !important;
+      text-align: center !important;
+      padding: 2rem !important;
+    }
+
+    #form-success .success-icon {
+      font-size: 3rem !important;
+      margin-bottom: 1rem !important;
+      display: block !important;
+    }
+
+    #form-success h3 {
+      font-family: var(--font-h) !important;
+      font-size: 2rem !important;
+      color: var(--green) !important;
+      margin-bottom: 0.75rem !important;
+    }
+
+    #form-success p {
+      color: var(--muted) !important;
+      font-size: 1rem !important;
+      line-height: 1.6 !important;
+    }
+
+    .cta-apoyo {
+      text-align: center !important;
+      margin-top: 2rem !important;
+    }
+
+    .cta-apoyo p {
+      font-size: 0.85rem !important;
+      color: var(--muted) !important;
+      opacity: 0.7 !important;
+      line-height: 1.7 !important;
+    }
+
+    /* ============================================================
+       HORMOZI BANNER — Sección bono
+    ============================================================ */
+    .hormozi-banner {
+      background: linear-gradient(135deg, rgba(108,99,255,0.15), rgba(167,139,250,0.1)) !important;
+      border: 1px solid rgba(108,99,255,0.4) !important;
+      border-radius: 16px !important;
+      padding: 2.5rem !important;
+      max-width: 800px !important;
+      margin: 0 auto 4rem !important;
+      text-align: center !important;
+    }
+
+    .hormozi-banner .hb-label {
+      font-size: 0.75rem !important;
+      font-weight: 700 !important;
+      letter-spacing: 0.15em !important;
+      text-transform: uppercase !important;
+      color: var(--accent) !important;
+      margin-bottom: 0.75rem !important;
+      display: block !important;
+    }
+
+    .hormozi-banner h3 {
+      font-family: var(--font-h) !important;
+      font-size: clamp(1.5rem, 3vw, 2.2rem) !important;
+      color: var(--white) !important;
+      margin-bottom: 1rem !important;
+    }
+
+    .hormozi-banner p {
+      font-size: 0.95rem !important;
+      color: var(--muted) !important;
+      max-width: 560px !important;
+      margin: 0 auto !important;
+      line-height: 1.6 !important;
+    }
+
+    .hormozi-steps {
+      display: flex !important;
+      justify-content: center !important;
+      gap: 0 !important;
+      flex-wrap: wrap !important;
+      margin: 1.75rem 0 !important;
+    }
+
+    .h-step {
+      display: flex !important;
+      align-items: center !important;
+      gap: 0.5rem !important;
+    }
+
+    .h-step-label {
+      background: linear-gradient(135deg, var(--accent), var(--accent-lt)) !important;
+      color: var(--white) !important;
+      font-family: var(--font-b) !important;
+      font-size: 0.85rem !important;
+      font-weight: 700 !important;
+      padding: 0.5rem 1.2rem !important;
+      border-radius: 999px !important;
+    }
+
+    .h-arrow {
+      color: var(--border) !important;
+      font-size: 1.2rem !important;
+      padding: 0 0.3rem !important;
+    }
+
+    /* ============================================================
+       RESPONSIVE
+    ============================================================ */
+    @media (max-width: 768px) {
+      .section { padding: 4rem 0 !important; }
+      .hero { padding: 6rem 0 4rem !important; }
+
+      .problema-grid,
+      .promesa-cols {
+        grid-template-columns: 1fr !important;
+        gap: 2rem !important;
+      }
+
+      .form-row {
+        grid-template-columns: 1fr !important;
+        gap: 0 !important;
+      }
+
+      .form-card { padding: 2rem 1.5rem !important; }
+
+      .proceso-steps::before { display: none !important; }
+
+      .paso {
+        grid-template-columns: 50px 1fr !important;
+        gap: 1rem !important;
+      }
+
+      .hero-ctas { flex-direction: column !important; }
+
+      .btn { width: 100% !important; justify-content: center !important; }
+
+      .dif-box { padding: 2rem 1.5rem !important; }
+
+      .hormozi-steps { flex-direction: column !important; align-items: center !important; }
+
+      .h-arrow { transform: rotate(90deg) !important; }
+    }
+
+    @media (max-width: 480px) {
+      .costo-grid { grid-template-columns: 1fr !important; }
+      .oferta-grid { grid-template-columns: 1fr !important; }
+      .cliente-grid { grid-template-columns: 1fr !important; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- THEME TOGGLE -->
+  <button id="theme-toggle" aria-label="Cambiar modo de color">
+    <span class="toggle-icon" id="toggle-icon">☀️</span>
+    <span id="toggle-label">Modo Claro</span>
+  </button>
+
+  <!-- ============================================================
+       HERO
+  ============================================================ -->
+  <section class="hero">
+    <div class="hero-glow"></div>
+    <div class="container">
+      <div class="hero-eyebrow fade-up">
+        <span class="dot"></span>
+        Isaac Salazar · AI &amp; Automatización
+      </div>
+      <h1 class="fade-up">
+        Tu negocio no necesita<br />más herramientas.<br />
+        Necesita un sistema que<br /><span class="accent">genere más resultados.</span>
+      </h1>
+      <p class="hero-sub fade-up">
+        Descubre qué está frenando el crecimiento de tu negocio y recibe una estrategia personalizada para solucionarlo utilizando Inteligencia Artificial, automatización y sistemas digitales adaptados a tu realidad.
+      </p>
+      <ul class="hero-benefits fade-up">
+        <li>Detectamos los cuellos de botella de tu negocio</li>
+        <li>Identificamos tareas que pueden automatizarse</li>
+        <li>Diseñamos una estrategia personalizada</li>
+        <li>Implementamos las soluciones contigo</li>
+      </ul>
+      <div class="hero-ctas fade-up">
+        <a href="#cta-final" class="btn btn-primary">Solicitar Auditoría Estratégica Gratuita</a>
+        <a href="#proceso" class="btn btn-ghost">Ver cómo funciona →</a>
+      </div>
+    </div>
+  </section>
+
+  <hr class="divider" />
+
+  <!-- ============================================================
+       SECCIÓN 2 — EL PROBLEMA
+  ============================================================ -->
+  <section class="section" id="problema">
+    <div class="container">
+      <span class="section-label fade-up">El Problema</span>
+      <h2 class="section-title fade-up">
+        La mayoría de negocios no tienen<br />un problema de esfuerzo.<br />Tienen un problema de sistema.
+      </h2>
+
+      <div class="problema-grid">
+        <div class="fade-up">
+          <p style="color:var(--muted) !important; margin-bottom:1.25rem !important; font-size:1rem !important;">
+            Mientras tú trabajas más horas...
+          </p>
+          <ul class="problema-list">
+            <li>Los mensajes quedan sin responder.</li>
+            <li>Los clientes potenciales se enfrían.</li>
+            <li>El contenido no genera ventas.</li>
+            <li>Los procesos consumen tiempo.</li>
+            <li>La información está dispersa.</li>
+            <li>Todo depende de ti.</li>
+          </ul>
+        </div>
+        <div class="fade-up">
+          <p style="color:var(--muted) !important; margin-bottom:1.25rem !important; font-size:1rem !important;">
+            Y mientras todo depende de ti...
+          </p>
+          <p style="font-size:1.5rem !important; font-family:var(--font-h) !important; color:var(--white) !important; line-height:1.3 !important; margin-bottom:2rem !important;">
+            El negocio no puede crecer.
+          </p>
+          <div class="blockquote">
+            <p>"Si tu negocio no puede funcionar sin ti, todavía no es un sistema."</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <hr class="divider" />
+
+  <!-- ============================================================
+       SECCIÓN 3 — EL COSTO DE NO HACER NADA
+  ============================================================ -->
+  <section class="section" id="costo">
+    <div class="container">
+      <span class="section-label fade-up">El costo de no hacer nada</span>
+      <h2 class="section-title fade-up">Lo que probablemente<br />está pasando hoy</h2>
+
+      <div class="costo-grid">
+        <div class="costo-card fade-up">
+          <div class="costo-area">Marketing</div>
+          <h4>Contenido sin resultados</h4>
+          <p>Publicas contenido sin saber qué funciona.</p>
+        </div>
+        <div class="costo-card fade-up">
+          <div class="costo-area">Ventas</div>
+          <h4>Oportunidades perdidas</h4>
+          <p>Pierdes oportunidades por falta de seguimiento.</p>
+        </div>
+        <div class="costo-card fade-up">
+          <div class="costo-area">Operaciones</div>
+          <h4>Trabajo manual</h4>
+          <p>Repites tareas manuales todos los días.</p>
+        </div>
+        <div class="costo-card fade-up">
+          <div class="costo-area">Atención al Cliente</div>
+          <h4>Respuestas repetitivas</h4>
+          <p>Respondes siempre las mismas preguntas.</p>
+        </div>
+        <div class="costo-card fade-up">
+          <div class="costo-area">Crecimiento</div>
+          <h4>Sin datos claros</h4>
+          <p>No tienes información suficiente para tomar decisiones.</p>
+        </div>
+      </div>
+
+      <div class="resultado-box fade-up">
+        <span>Más trabajo.</span>
+        <span>Más estrés.</span>
+        <span>Menos crecimiento.</span>
+      </div>
+    </div>
+  </section>
+
+  <hr class="divider" />
+
+  <!-- ============================================================
+       SECCIÓN 4 — NUESTRA PROMESA
+  ============================================================ -->
+  <section class="section" id="promesa">
+    <div class="container">
+      <span class="section-label fade-up">Nuestra Promesa</span>
+      <h2 class="section-title fade-up">
+        No implementamos herramientas.<br />
+        Construimos sistemas que<br />trabajan contigo.
+      </h2>
+
+      <div class="promesa-cols">
+        <div class="fade-up">
+          <p style="color:var(--muted) !important; margin-bottom:1.25rem !important;">Nuestro enfoque combina:</p>
+          <div class="tech-pills">
+            <span class="pill">Inteligencia Artificial</span>
+            <span class="pill">Automatización</span>
+            <span class="pill">Diseño Web</span>
+            <span class="pill">Chatbots</span>
+            <span class="pill">Contenido Estratégico</span>
+          </div>
+        </div>
+        <div class="fade-up">
+          <p style="color:var(--muted) !important; margin-bottom:1.25rem !important;">Para que tu negocio pueda:</p>
+          <ul class="check-list">
+            <li>Generar más oportunidades</li>
+            <li>Ahorrar tiempo operativo</li>
+            <li>Mejorar la atención al cliente</li>
+            <li>Escalar sin contratar más personal</li>
+            <li>Tomar mejores decisiones</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <hr class="divider" />
+
+  <!-- ============================================================
+       SECCIÓN 5 — EL PROCESO
+  ============================================================ -->
+  <section class="section" id="proceso">
+    <div class="container">
+      <span class="section-label fade-up">El Proceso</span>
+      <h2 class="section-title fade-up">Cómo trabajamos</h2>
+
+      <div class="proceso-steps">
+
+        <div class="paso fade-up">
+          <div class="paso-num">1</div>
+          <div class="paso-content">
+            <h3>Auditoría Estratégica</h3>
+            <p>Analizamos tu negocio para detectar:</p>
+            <ul class="paso-list">
+              <li>Cuellos de botella</li>
+              <li>Procesos ineficientes</li>
+              <li>Oportunidades de automatización</li>
+              <li>Problemas de captación</li>
+              <li>Problemas de conversión</li>
+            </ul>
+            <p class="nota-paso">No vendemos nada en esta etapa. Primero entendemos.</p>
+          </div>
+        </div>
+
+        <div class="paso fade-up">
+          <div class="paso-num">2</div>
+          <div class="paso-content">
+            <h3>Mapa de Oportunidades</h3>
+            <p>Identificamos:</p>
+            <ul class="paso-list">
+              <li>Qué debes automatizar</li>
+              <li>Qué debes optimizar</li>
+              <li>Qué debes eliminar</li>
+              <li>Qué puede ejecutar la IA</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="paso fade-up">
+          <div class="paso-num">3</div>
+          <div class="paso-content">
+            <h3>Plan Personalizado</h3>
+            <p>Diseñamos una solución adaptada a tu negocio.</p>
+            <p class="nota-paso">No usamos paquetes genéricos. Cada implementación es distinta.</p>
+          </div>
+        </div>
+
+        <div class="paso fade-up">
+          <div class="paso-num">4</div>
+          <div class="paso-content">
+            <h3>Implementación</h3>
+            <p>Nos encargamos de construir los sistemas necesarios. Tú te enfocas en tu negocio.</p>
+          </div>
+        </div>
+
+        <div class="paso fade-up">
+          <div class="paso-num">5</div>
+          <div class="paso-content">
+            <h3>Optimización Continua</h3>
+            <ul class="paso-list">
+              <li>Medimos resultados</li>
+              <li>Ajustamos procesos</li>
+              <li>Escalamos lo que funciona</li>
+            </ul>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <hr class="divider" />
+
+  <!-- ============================================================
+       SECCIÓN 6 — LA OFERTA
+  ============================================================ -->
+  <section class="section" id="oferta">
+    <div class="container">
+      <span class="section-label fade-up">Soluciones</span>
+      <h2 class="section-title fade-up">Soluciones personalizadas<br />según las necesidades detectadas</h2>
+
+      <div class="oferta-grid">
+
+        <div class="oferta-card fade-up">
+          <span class="oferta-icon">🤖</span>
+          <h3>IA para Creación de Contenido</h3>
+          <p>Transformamos la creación de contenido en un proceso escalable.</p>
+          <div class="oferta-tags">
+            <span class="tag">Posts</span>
+            <span class="tag">Reels</span>
+            <span class="tag">Carruseles</span>
+            <span class="tag">Copys</span>
+            <span class="tag">Ideas</span>
+            <span class="tag">Calendarios</span>
+          </div>
+          <p class="oferta-tagline">La IA acelera. Nosotros dirigimos la estrategia.</p>
+        </div>
+
+        <div class="oferta-card fade-up">
+          <span class="oferta-icon">⚡</span>
+          <h3>Automatizaciones</h3>
+          <p>Elimina tareas repetitivas y libera tiempo para lo que importa.</p>
+          <div class="oferta-tags">
+            <span class="tag">CRM</span>
+            <span class="tag">Seguimiento</span>
+            <span class="tag">Formularios</span>
+            <span class="tag">Recordatorios</span>
+            <span class="tag">Flujos</span>
+          </div>
+          <p class="oferta-tagline">Menos trabajo manual. Más eficiencia.</p>
+        </div>
+
+        <div class="oferta-card fade-up">
+          <span class="oferta-icon">💬</span>
+          <h3>Chatbots con IA</h3>
+          <p>Atención 24/7 en todos tus canales de comunicación.</p>
+          <div class="oferta-tags">
+            <span class="tag">WhatsApp</span>
+            <span class="tag">Instagram</span>
+            <span class="tag">Web</span>
+            <span class="tag">Messenger</span>
+          </div>
+          <p class="oferta-tagline">Capturan leads. Responden preguntas. Agendan reuniones.</p>
+        </div>
+
+        <div class="oferta-card fade-up">
+          <span class="oferta-icon">🌐</span>
+          <h3>Desarrollo Web</h3>
+          <p>Páginas diseñadas para convertir, no solo para verse bien.</p>
+          <div class="oferta-tags">
+            <span class="tag">Landing Pages</span>
+            <span class="tag">Sitios corporativos</span>
+            <span class="tag">Embudos</span>
+            <span class="tag">Sistemas internos</span>
+          </div>
+          <p class="oferta-tagline">Tu web deja de ser una tarjeta. Empieza a trabajar para ti.</p>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <hr class="divider" />
+
+  <!-- ============================================================
+       SECCIÓN 7 — DIFERENCIADOR
+  ============================================================ -->
+  <section class="section" id="diferenciador">
+    <div class="container">
+      <span class="section-label fade-up" style="text-align:center !important; display:block !important;">Lo que nos hace diferentes</span>
+      <div class="dif-box fade-up">
+        <p>La mayoría vende herramientas.<br /><strong>Nosotros diseñamos soluciones.</strong></p>
+        <p>No llegamos diciendo: <em style="color:var(--red) !important;">"Necesitas un chatbot."</em></p>
+        <p>Primero descubrimos: <em style="color:var(--green) !important;">"¿Cuál es el verdadero problema?"</em></p>
+        <p>Porque una automatización no sirve si el proceso está roto.<br />Y una web nueva no sirve si nadie la visita.</p>
+        <span class="impact-phrase">
+          Primero entendemos el negocio.<br />Después implementamos tecnología.
+        </span>
+      </div>
+    </div>
+  </section>
+
+  <hr class="divider" />
+
+  <!-- ============================================================
+       SECCIÓN 8 — PERFIL DE CLIENTE IDEAL
+  ============================================================ -->
+  <section class="section" id="cliente-ideal">
+    <div class="container">
+      <span class="section-label fade-up">Para quién es esto</span>
+      <h2 class="section-title fade-up">Esta auditoría es para ti si...</h2>
+
+      <div class="cliente-grid">
+        <div class="cliente-item fade-up">
+          <span class="cliente-check">✓</span>
+          <p>Tu negocio depende demasiado de ti</p>
+        </div>
+        <div class="cliente-item fade-up">
+          <span class="cliente-check">✓</span>
+          <p>Sientes que trabajas más pero creces poco</p>
+        </div>
+        <div class="cliente-item fade-up">
+          <span class="cliente-check">✓</span>
+          <p>Quieres implementar IA pero no sabes por dónde empezar</p>
+        </div>
+        <div class="cliente-item fade-up">
+          <span class="cliente-check">✓</span>
+          <p>Quieres generar más clientes sin más esfuerzo manual</p>
+        </div>
+        <div class="cliente-item fade-up">
+          <span class="cliente-check">✓</span>
+          <p>Necesitas optimizar procesos internos</p>
+        </div>
+        <div class="cliente-item fade-up">
+          <span class="cliente-check">✓</span>
+          <p>Quieres escalar sin aumentar el caos operativo</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <hr class="divider" />
+
+  <!-- ============================================================
+       SECCIÓN 9 — OBJECIONES / FAQ
+  ============================================================ -->
+  <section class="section" id="faq">
+    <div class="container">
+      <span class="section-label fade-up" style="text-align:center !important; display:block !important;">Preguntas Frecuentes</span>
+      <h2 class="section-title fade-up" style="text-align:center !important;">Resolvemos tus dudas</h2>
+
+      <div class="faq-list fade-up">
+
+        <div class="faq-item">
+          <button class="faq-trigger" aria-expanded="false">
+            <span>¿La auditoría tiene costo?</span>
+            <div class="faq-icon">+</div>
+          </button>
+          <div class="faq-body">
+            <p>No. La primera reunión es completamente gratuita. Sin compromiso ni obligación de contratar.</p>
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <button class="faq-trigger" aria-expanded="false">
+            <span>¿Trabajan con cualquier tipo de negocio?</span>
+            <div class="faq-icon">+</div>
+          </button>
+          <div class="faq-body">
+            <p>Trabajamos principalmente con negocios que ya tienen operaciones activas y desean optimizar procesos o crecer. Si tienes clientes, ventas y operaciones, podemos ayudarte.</p>
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <button class="faq-trigger" aria-expanded="false">
+            <span>¿Necesito conocimientos de IA?</span>
+            <div class="faq-icon">+</div>
+          </button>
+          <div class="faq-body">
+            <p>No. Nosotros traducimos la tecnología en soluciones prácticas. Tú nos dices qué quieres lograr; nosotros nos encargamos del cómo.</p>
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <button class="faq-trigger" aria-expanded="false">
+            <span>¿Cuánto dura la auditoría?</span>
+            <div class="faq-icon">+</div>
+          </button>
+          <div class="faq-body">
+            <p>Entre 30 y 45 minutos. Aprovechamos cada minuto para entender tu situación real y darte claridad sobre los próximos pasos.</p>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <hr class="divider" />
+
+  <!-- ============================================================
+       SECCIÓN 10 — CTA FINAL + FORMULARIO
+  ============================================================ -->
+  <section class="cta-final" id="cta-final">
+    <div class="container">
+
+      <div class="cta-final-inner fade-up">
+        <span class="section-label" style="display:block !important; text-align:center !important; margin-bottom:0.75rem !important;">Auditoría Gratuita</span>
+        <h2>Recibe tu Auditoría de<br />Crecimiento con IA</h2>
+        <p>En una reunión gratuita analizaremos tu negocio y te mostraremos exactamente qué mejorar.</p>
+        <div class="cta-checks">
+          <span>Procesos</span>
+          <span>Marketing</span>
+          <span>Ventas</span>
+          <span>Atención al cliente</span>
+          <span>Automatización</span>
+          <span>Oportunidades con IA</span>
+        </div>
+      </div>
+
+      <!-- Hormozi banner -->
+      <div class="hormozi-banner fade-up">
+        <span class="hb-label">Nuestro método</span>
+        <h3>Diagnóstico → Plan → Implementación</h3>
+        <div class="hormozi-steps">
+          <div class="h-step">
+            <span class="h-step-label">Diagnóstico</span>
+          </div>
+          <span class="h-arrow">→</span>
+          <div class="h-step">
+            <span class="h-step-label">Plan</span>
+          </div>
+          <span class="h-arrow">→</span>
+          <div class="h-step">
+            <span class="h-step-label">Implementación</span>
+          </div>
+        </div>
+        <p>No llegamos con soluciones genéricas. Primero entendemos tu situación, luego diseñamos un plan a medida y solo entonces implementamos.</p>
+      </div>
+
+      <!-- FORMULARIO -->
+      <div class="form-card fade-up">
+        <div id="form-fields">
+          <h3 class="form-title">Agendar Auditoría Gratuita</h3>
+          <p class="form-sub">Completa el formulario y te contactamos en menos de 24 horas.</p>
+
+          <form id="audit-form" novalidate>
+            <div class="form-row">
+              <div class="form-group">
+                <label for="nombre">Nombre</label>
+                <input type="text" id="nombre" name="nombre" placeholder="Tu nombre" required />
+              </div>
+              <div class="form-group">
+                <label for="negocio">Nombre del negocio</label>
+                <input type="text" id="negocio" name="negocio" placeholder="Tu empresa o marca" />
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label for="email">Correo electrónico</label>
+              <input type="email" id="email" name="email" placeholder="tu@correo.com" required />
+            </div>
+
+            <div class="form-group">
+              <label for="whatsapp">WhatsApp (con código de país)</label>
+              <input type="tel" id="whatsapp" name="whatsapp" placeholder="+593 99 000 0000" />
+            </div>
+
+            <div class="form-group">
+              <label for="sector">¿En qué sector opera tu negocio?</label>
+              <select id="sector" name="sector">
+                <option value="" disabled selected>Selecciona una opción</option>
+                <option value="retail">Retail / Comercio</option>
+                <option value="servicios">Servicios profesionales</option>
+                <option value="salud">Salud / Bienestar</option>
+                <option value="educacion">Educación / Formación</option>
+                <option value="gastronomia">Gastronomía / Restaurantes</option>
+                <option value="inmobiliaria">Inmobiliaria</option>
+                <option value="marketing">Marketing / Agencias</option>
+                <option value="ecommerce">E-commerce</option>
+                <option value="otro">Otro</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label for="desafio">¿Cuál es tu mayor desafío ahora mismo?</label>
+              <textarea id="desafio" name="desafio" placeholder="Cuéntanos brevemente qué te está frenando..."></textarea>
+            </div>
+
+            <button type="submit" class="btn btn-primary form-submit">
+              Agendar mi Auditoría Gratuita →
+            </button>
+            <p class="form-note">Sin compromiso. Respuesta en menos de 24 horas.</p>
+          </form>
+        </div>
+
+        <div id="form-success">
+          <span class="success-icon">🎉</span>
+          <h3>¡Solicitud recibida!</h3>
+          <p>Gracias por tu confianza.<br />Isaac revisará tu caso y te contactará en menos de 24 horas para coordinar la reunión.</p>
+        </div>
+      </div>
+
+      <div class="cta-apoyo fade-up">
+        <p>
+          Sin compromiso.<br />
+          Sin propuestas genéricas.<br />
+          Solo claridad sobre el siguiente paso para hacer crecer tu negocio.
+        </p>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ============================================================
+       SCRIPTS
+  ============================================================ -->
+  <script>
+    // ── THEME TOGGLE ──────────────────────────────────────────────
+    const html       = document.documentElement;
+    const toggleBtn  = document.getElementById('theme-toggle');
+    const toggleIcon = document.getElementById('toggle-icon');
+    const toggleLbl  = document.getElementById('toggle-label');
+
+    function applyTheme(mode) {
+      if (mode === 'light') {
+        html.classList.add('light');
+        toggleIcon.textContent = '🌙';
+        toggleLbl.textContent  = 'Modo Oscuro';
+      } else {
+        html.classList.remove('light');
+        toggleIcon.textContent = '☀️';
+        toggleLbl.textContent  = 'Modo Claro';
+      }
+    }
+
+    // Restore saved preference (default: dark)
+    const saved = localStorage.getItem('theme') || 'dark';
+    applyTheme(saved);
+
+    toggleBtn.addEventListener('click', () => {
+      const next = html.classList.contains('light') ? 'dark' : 'light';
+      applyTheme(next);
+      localStorage.setItem('theme', next);
+    });
+
+    // ── FAQ accordion ─────────────────────────────────────────────
+    document.querySelectorAll('.faq-trigger').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const item = btn.closest('.faq-item');
+        const isOpen = item.classList.contains('open');
+        document.querySelectorAll('.faq-item').forEach(i => i.classList.remove('open'));
+        if (!isOpen) item.classList.add('open');
+      });
+    });
+
+    // Scroll fade-up
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(e => {
+        if (e.isIntersecting) {
+          e.target.classList.add('visible');
+          observer.unobserve(e.target);
+        }
+      });
+    }, { threshold: 0.12 });
+
+    document.querySelectorAll('.fade-up').forEach(el => observer.observe(el));
+
+    // Form submit
+    document.getElementById('audit-form').addEventListener('submit', function(e) {
+      e.preventDefault();
+
+      const nombre  = document.getElementById('nombre').value.trim();
+      const email   = document.getElementById('email').value.trim();
+
+      if (!nombre || !email) {
+        const firstEmpty = !nombre
+          ? document.getElementById('nombre')
+          : document.getElementById('email');
+        firstEmpty.style.borderColor = 'var(--red)';
+        firstEmpty.focus();
+        setTimeout(() => { firstEmpty.style.borderColor = ''; }, 2000);
+        return;
+      }
+
+      // Build WhatsApp message
+      const negocio  = document.getElementById('negocio').value.trim();
+      const whatsapp = document.getElementById('whatsapp').value.trim();
+      const sector   = document.getElementById('sector').value;
+      const desafio  = document.getElementById('desafio').value.trim();
+
+      const msg = encodeURIComponent(
+        `Hola Isaac, quiero agendar mi Auditoría de Crecimiento con IA.\n\n` +
+        `Nombre: ${nombre}\n` +
+        `Negocio: ${negocio || 'No indicado'}\n` +
+        `Email: ${email}\n` +
+        `Sector: ${sector || 'No indicado'}\n` +
+        `Desafío: ${desafio || 'No indicado'}`
+      );
+
+      // Show success state
+      document.getElementById('form-fields').style.display = 'none';
+      document.getElementById('form-success').style.display = 'block';
+
+      // Open WhatsApp after short delay
+      setTimeout(() => {
+        window.open(`https://wa.me/593988422378?text=${msg}`, '_blank');
+      }, 800);
+    });
+  </script>
+</body>
+</html>
