@@ -3,13 +3,58 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Auditoría Estratégica Gratuita — Isaac Salazar</title>
+  <title>Auditoría Estratégica con IA — Isaac Salazar</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet" />
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js?v=20260623" defer></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js?v=20260623" defer></script>
+
   <style>
     /* ============================================================
-       RESET & BASE — !important en tipografía y colores
+       TOKENS — !important overrides
+    ============================================================ */
+    :root {
+      --bg:         #080810 !important;
+      --bg2:        #0d0d1a !important;
+      --card:       rgba(255,255,255,0.035) !important;
+      --border:     rgba(255,255,255,0.08) !important;
+      --accent:     #6C63FF !important;
+      --accent2:    #4CC9F0 !important;
+      --accent3:    #A78BFA !important;
+      --white:      #F0EEFF !important;
+      --muted:      #8B85B8 !important;
+      --green:      #4ade80 !important;
+      --red:        #f87171 !important;
+      --font-h:     'Bebas Neue', sans-serif !important;
+      --font-b:     'Inter', -apple-system, system-ui, sans-serif !important;
+      --ease:       cubic-bezier(.19,1,.22,1) !important;
+      --mx: 50%;
+      --my: 50%;
+      --tog-bg:  rgba(255,255,255,0.06);
+      --tog-bd:  rgba(255,255,255,0.12);
+      --tog-tx:  #8B85B8;
+    }
+
+    html.light {
+      --bg:    #F2F0FF !important;
+      --bg2:   #E8E4FF !important;
+      --card:  rgba(255,255,255,0.8) !important;
+      --border:rgba(108,99,255,0.18) !important;
+      --accent:#5B52E8 !important;
+      --accent2:#0891B2 !important;
+      --accent3:#7C74FF !important;
+      --white: #1A1535 !important;
+      --muted: #5A5480 !important;
+      --green: #16a34a !important;
+      --red:   #dc2626 !important;
+      --tog-bg:  rgba(0,0,0,0.05);
+      --tog-bd:  rgba(0,0,0,0.12);
+      --tog-tx:  #5A5480;
+    }
+
+    /* ============================================================
+       RESET
     ============================================================ */
     *, *::before, *::after {
       box-sizing: border-box !important;
@@ -17,236 +62,82 @@
       padding: 0 !important;
     }
 
-    :root {
-      --bg:        #0F0C29;
-      --bg-card:   #1a1640;
-      --bg-card2:  #221a4d;
-      --border:    #302B63;
-      --accent:    #6C63FF;
-      --accent-lt: #A78BFA;
-      --white:     #FFFFFF;
-      --muted:     #B8B5D0;
-      --green:     #4ade80;
-      --red:       #f87171;
-      --font-h:    'Bebas Neue', sans-serif;
-      --font-b:    'Inter', sans-serif;
-      /* toggle button */
-      --toggle-bg:    rgba(255,255,255,0.08);
-      --toggle-border: rgba(255,255,255,0.15);
-      --toggle-color:  #B8B5D0;
-    }
-
-    /* ============================================================
-       LIGHT MODE — override variables
-    ============================================================ */
-    html.light {
-      --bg:        #F4F2FF !important;
-      --bg-card:   #FFFFFF !important;
-      --bg-card2:  #EDE9FF !important;
-      --border:    #D4CFFE !important;
-      --accent:    #5B52E8 !important;
-      --accent-lt: #6C63FF !important;
-      --white:     #1A1535 !important;
-      --muted:     #5A5480 !important;
-      --green:     #16a34a !important;
-      --red:       #dc2626 !important;
-      --toggle-bg:    rgba(0,0,0,0.05) !important;
-      --toggle-border: rgba(0,0,0,0.12) !important;
-      --toggle-color:  #5A5480 !important;
-    }
-
-    /* Form inputs — light mode fix for hardcoded rgba */
-    html.light .form-group input,
-    html.light .form-group select,
-    html.light .form-group textarea {
-      background: rgba(0,0,0,0.03) !important;
-    }
-
-    html.light .form-group input:focus,
-    html.light .form-group select:focus,
-    html.light .form-group textarea:focus {
-      background: rgba(91,82,232,0.05) !important;
-    }
-
-    html.light body::before {
-      background:
-        radial-gradient(ellipse 60% 40% at 20% 10%, rgba(108,99,255,0.06) 0%, transparent 70%),
-        radial-gradient(ellipse 50% 35% at 80% 80%, rgba(91,82,232,0.04) 0%, transparent 70%) !important;
-    }
-
-    html.light .resultado-box {
-      background: rgba(220,38,38,0.06) !important;
-    }
-
-    html.light .hormozi-banner {
-      background: linear-gradient(135deg, rgba(91,82,232,0.08), rgba(108,99,255,0.05)) !important;
-    }
-
-    html.light .cta-final {
-      background: linear-gradient(135deg, rgba(91,82,232,0.06) 0%, rgba(108,99,255,0.04) 100%) !important;
-    }
-
-    html.light .hero-eyebrow {
-      background: rgba(91,82,232,0.08) !important;
-      border-color: rgba(91,82,232,0.2) !important;
-    }
-
-    html.light .pill {
-      background: rgba(91,82,232,0.08) !important;
-      border-color: rgba(91,82,232,0.2) !important;
-    }
-
-    html.light .tag {
-      background: rgba(91,82,232,0.07) !important;
-      border-color: rgba(91,82,232,0.18) !important;
-    }
-
-    html.light .cliente-item {
-      background: rgba(91,82,232,0.04) !important;
-    }
-
-    html.light .form-group select {
-      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%235B52E8' stroke-width='2' fill='none' stroke-linecap='round'/%3E%3C/svg%3E") !important;
-      background-repeat: no-repeat !important;
-      background-position: right 1rem center !important;
-    }
-
-    html.light .form-card {
-      box-shadow: 0 4px 40px rgba(91,82,232,0.1) !important;
-    }
-
-    /* ============================================================
-       THEME TOGGLE BUTTON
-    ============================================================ */
-    #theme-toggle {
-      position: fixed !important;
-      top: 1.2rem !important;
-      right: 1.5rem !important;
-      z-index: 9999 !important;
-      display: flex !important;
-      align-items: center !important;
-      gap: 0.5rem !important;
-      background: var(--toggle-bg) !important;
-      border: 1.5px solid var(--toggle-border) !important;
-      border-radius: 999px !important;
-      padding: 0.45rem 1rem !important;
-      cursor: pointer !important;
-      backdrop-filter: blur(12px) !important;
-      -webkit-backdrop-filter: blur(12px) !important;
-      transition: background 0.25s, border-color 0.25s, transform 0.2s !important;
-      font-family: var(--font-b) !important;
-      font-size: 0.8rem !important;
-      font-weight: 600 !important;
-      color: var(--toggle-color) !important;
-      letter-spacing: 0.04em !important;
-    }
-
-    #theme-toggle:hover {
-      transform: scale(1.04) !important;
-      border-color: var(--accent) !important;
-    }
-
-    #theme-toggle .toggle-icon {
-      font-size: 1rem !important;
-      line-height: 1 !important;
-      transition: transform 0.4s ease !important;
-    }
-
-    #theme-toggle:hover .toggle-icon {
-      transform: rotate(20deg) !important;
-    }
-
-    /* smooth global color transition */
-    body, body * {
-      transition:
-        background-color 0.3s ease,
-        border-color 0.3s ease,
-        color 0.3s ease,
-        box-shadow 0.3s ease !important;
-    }
-
     html {
       scroll-behavior: smooth !important;
+      overflow-x: clip !important;
     }
 
     body {
-      background-color: var(--bg) !important;
+      background: var(--bg) !important;
       color: var(--white) !important;
       font-family: var(--font-b) !important;
       font-size: 16px !important;
-      line-height: 1.6 !important;
-      overflow-x: hidden !important;
+      line-height: 1.65 !important;
+      overflow-x: clip !important;
+      -webkit-font-smoothing: antialiased !important;
+      -moz-osx-font-smoothing: grayscale !important;
+      text-rendering: optimizeLegibility !important;
+    }
+
+    body, body * {
+      transition: background-color 0.3s ease, border-color 0.3s ease, color 0.3s ease, box-shadow 0.3s ease !important;
     }
 
     /* ============================================================
        TYPOGRAPHY — !important
     ============================================================ */
-    h1, h2, h3, h4, h5, h6 {
+    h1, h2, h3, h4 {
       font-family: var(--font-h) !important;
       color: var(--white) !important;
-      line-height: 1.1 !important;
-      letter-spacing: 0.03em !important;
+      line-height: 1.05 !important;
+      letter-spacing: 0.02em !important;
     }
 
-    p, li, label, span, a, blockquote {
-      font-family: var(--font-b) !important;
-      color: var(--muted) !important;
-    }
-
+    p, li, label, span, a { font-family: var(--font-b) !important; }
     a { text-decoration: none !important; }
+    strong { font-weight: 700 !important; color: var(--white) !important; }
+    em { color: var(--accent3) !important; font-style: italic !important; }
 
-    strong {
-      color: var(--white) !important;
-      font-weight: 600 !important;
+    .grad-text {
+      background: linear-gradient(135deg, var(--accent), var(--accent2)) !important;
+      -webkit-background-clip: text !important;
+      -webkit-text-fill-color: transparent !important;
+      background-clip: text !important;
     }
 
     /* ============================================================
-       LAYOUT HELPERS
+       LAYOUT
     ============================================================ */
     .container {
-      max-width: 1100px !important;
+      max-width: 1140px !important;
       margin-inline: auto !important;
-      padding-inline: 1.5rem !important;
+      padding-inline: clamp(1rem, 5vw, 2.5rem) !important;
     }
 
-    .section {
-      padding: 6rem 0 !important;
-      position: relative !important;
-    }
+    .section { padding: 7rem 0 !important; position: relative !important; z-index: 1 !important; }
 
-    .section-label {
+    .eyebrow {
       font-family: var(--font-b) !important;
-      font-size: 0.75rem !important;
-      font-weight: 600 !important;
-      letter-spacing: 0.15em !important;
+      font-size: 0.7rem !important;
+      font-weight: 700 !important;
+      letter-spacing: 0.18em !important;
       text-transform: uppercase !important;
       color: var(--accent) !important;
       display: block !important;
-      margin-bottom: 0.75rem !important;
+      margin-bottom: 1rem !important;
     }
 
     .section-title {
       font-family: var(--font-h) !important;
-      font-size: clamp(2rem, 5vw, 3.5rem) !important;
+      font-size: clamp(2.2rem, 5vw, 4rem) !important;
       color: var(--white) !important;
       margin-bottom: 1.5rem !important;
     }
 
-    .section-subtitle {
-      font-size: 1.1rem !important;
-      color: var(--muted) !important;
-      max-width: 680px !important;
-      line-height: 1.7 !important;
-    }
-
-    /* ============================================================
-       DIVIDER
-    ============================================================ */
     .divider {
       border: none !important;
       height: 1px !important;
       background: linear-gradient(90deg, transparent, var(--border), transparent) !important;
-      margin: 0 !important;
     }
 
     /* ============================================================
@@ -259,605 +150,600 @@
       padding: 0.9rem 2rem !important;
       border-radius: 8px !important;
       font-family: var(--font-b) !important;
-      font-size: 1rem !important;
+      font-size: 0.95rem !important;
       font-weight: 600 !important;
       cursor: pointer !important;
-      transition: transform 0.2s, box-shadow 0.2s, opacity 0.2s !important;
       border: none !important;
       text-decoration: none !important;
+      position: relative !important;
+      overflow: hidden !important;
+      transition: transform 0.25s var(--ease), box-shadow 0.25s var(--ease) !important;
     }
 
-    .btn:hover {
-      transform: translateY(-2px) !important;
-      opacity: 0.92 !important;
+    .btn::after {
+      content: '' !important;
+      position: absolute !important;
+      inset: 0 !important;
+      background: rgba(255,255,255,0) !important;
+      transition: background 0.2s !important;
     }
+
+    .btn:hover::after { background: rgba(255,255,255,0.07) !important; }
+    .btn:hover { transform: translateY(-2px) !important; }
 
     .btn-primary {
-      background: linear-gradient(135deg, var(--accent), var(--accent-lt)) !important;
-      color: var(--white) !important;
-      box-shadow: 0 4px 20px rgba(108,99,255,0.4) !important;
+      background: linear-gradient(135deg, var(--accent), var(--accent3)) !important;
+      color: #fff !important;
     }
 
-    .btn-primary:hover {
-      box-shadow: 0 8px 30px rgba(108,99,255,0.6) !important;
-    }
+    .btn-primary:hover { box-shadow: 0 0 32px rgba(108,99,255,0.45) !important; }
 
     .btn-ghost {
-      background: transparent !important;
-      color: var(--accent-lt) !important;
-      border: 1.5px solid var(--border) !important;
+      background: var(--card) !important;
+      color: var(--muted) !important;
+      border: 1px solid var(--border) !important;
     }
 
-    .btn-ghost:hover {
-      border-color: var(--accent) !important;
-      color: var(--white) !important;
-    }
+    .btn-ghost:hover { border-color: var(--accent) !important; color: var(--white) !important; }
 
     /* ============================================================
-       NOISE / GRADIENT OVERLAY (decorativo)
+       GRAIN
     ============================================================ */
-    body::before {
-      content: '' !important;
+    .grain {
       position: fixed !important;
       inset: 0 !important;
-      background:
-        radial-gradient(ellipse 60% 40% at 20% 10%, rgba(108,99,255,0.08) 0%, transparent 70%),
-        radial-gradient(ellipse 50% 35% at 80% 80%, rgba(167,139,250,0.06) 0%, transparent 70%) !important;
+      z-index: 999 !important;
       pointer-events: none !important;
-      z-index: 0 !important;
+      opacity: 0.022 !important;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 512 512' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E") !important;
     }
 
-    .section, .hero { position: relative !important; z-index: 1 !important; }
+    html.light .grain { opacity: 0.012 !important; }
 
     /* ============================================================
-       SCROLL ANIMATION
+       THEME TOGGLE
     ============================================================ */
-    .fade-up {
-      opacity: 0 !important;
-      transform: translateY(30px) !important;
-      transition: opacity 0.6s ease, transform 0.6s ease !important;
+    #theme-toggle {
+      position: fixed !important;
+      top: 1.25rem !important;
+      right: 1.5rem !important;
+      z-index: 9999 !important;
+      display: flex !important;
+      align-items: center !important;
+      gap: 0.45rem !important;
+      background: var(--tog-bg) !important;
+      border: 1px solid var(--tog-bd) !important;
+      border-radius: 999px !important;
+      padding: 0.4rem 0.9rem !important;
+      cursor: pointer !important;
+      backdrop-filter: blur(16px) saturate(180%) !important;
+      -webkit-backdrop-filter: blur(16px) saturate(180%) !important;
+      font-family: var(--font-b) !important;
+      font-size: 0.78rem !important;
+      font-weight: 600 !important;
+      color: var(--tog-tx) !important;
+      letter-spacing: 0.04em !important;
     }
 
-    .fade-up.visible {
-      opacity: 1 !important;
-      transform: translateY(0) !important;
-    }
+    #theme-toggle:hover { border-color: var(--accent) !important; }
+    #theme-toggle .ti { font-size: 0.95rem !important; transition: transform 0.35s var(--ease) !important; }
+    #theme-toggle:hover .ti { transform: rotate(18deg) !important; }
 
     /* ============================================================
        HERO
     ============================================================ */
     .hero {
       min-height: 100vh !important;
+      min-height: 100svh !important;
       display: flex !important;
       align-items: center !important;
-      padding: 7rem 0 5rem !important;
+      padding: 8rem 0 5rem !important;
       position: relative !important;
       z-index: 1 !important;
       overflow: hidden !important;
     }
 
-    .hero::after {
-      content: '' !important;
+    .hero-mesh {
       position: absolute !important;
-      bottom: 0 !important;
-      left: 0 !important;
-      right: 0 !important;
-      height: 1px !important;
-      background: linear-gradient(90deg, transparent, var(--border), transparent) !important;
+      inset: -20% !important;
+      z-index: -1 !important;
+      pointer-events: none !important;
+      background:
+        radial-gradient(circle 700px at var(--mx) var(--my), rgba(108,99,255,0.22) 0%, transparent 55%),
+        radial-gradient(circle 500px at calc(var(--mx) + 15%) calc(var(--my) - 15%), rgba(76,201,240,0.12) 0%, transparent 50%),
+        radial-gradient(circle 600px at calc(var(--mx) - 20%) calc(var(--my) + 10%), rgba(167,139,250,0.10) 0%, transparent 55%) !important;
+      filter: blur(50px) saturate(150%) !important;
     }
 
-    .hero-eyebrow {
+    .hero-ambient {
+      position: absolute !important;
+      inset: 0 !important;
+      z-index: -2 !important;
+      pointer-events: none !important;
+      background:
+        radial-gradient(ellipse 60% 50% at 20% 30%, rgba(108,99,255,0.1) 0%, transparent 60%),
+        radial-gradient(ellipse 50% 40% at 80% 70%, rgba(76,201,240,0.07) 0%, transparent 60%) !important;
+    }
+
+    .hero-badge {
       display: inline-flex !important;
       align-items: center !important;
       gap: 0.5rem !important;
-      background: rgba(108,99,255,0.12) !important;
-      border: 1px solid rgba(108,99,255,0.3) !important;
+      background: rgba(108,99,255,0.1) !important;
+      border: 1px solid rgba(108,99,255,0.25) !important;
       border-radius: 999px !important;
-      padding: 0.4rem 1rem !important;
-      font-size: 0.8rem !important;
-      font-weight: 500 !important;
-      color: var(--accent-lt) !important;
+      padding: 0.35rem 1rem !important;
+      font-size: 0.78rem !important;
+      font-weight: 600 !important;
+      color: var(--accent3) !important;
       margin-bottom: 2rem !important;
+      letter-spacing: 0.05em !important;
     }
 
-    .hero-eyebrow .dot {
+    .hero-badge .dot {
       width: 7px !important;
       height: 7px !important;
       border-radius: 50% !important;
       background: var(--green) !important;
-      box-shadow: 0 0 6px var(--green) !important;
-      animation: pulse 2s infinite !important;
+      box-shadow: 0 0 8px var(--green) !important;
+      animation: pulse-dot 2s infinite !important;
       display: inline-block !important;
     }
 
-    @keyframes pulse {
-      0%, 100% { opacity: 1; }
-      50% { opacity: 0.4; }
+    @keyframes pulse-dot {
+      0%, 100% { opacity: 1; box-shadow: 0 0 8px #4ade80; }
+      50%       { opacity: 0.5; box-shadow: 0 0 3px #4ade80; }
     }
 
     .hero h1 {
-      font-size: clamp(2.8rem, 7vw, 5.5rem) !important;
-      line-height: 1.0 !important;
-      margin-bottom: 1.5rem !important;
+      font-size: clamp(3rem, 8vw, 7rem) !important;
+      line-height: 0.97 !important;
+      margin-bottom: 2rem !important;
+      text-wrap: balance !important;
+      max-width: 18ch !important;
       color: var(--white) !important;
     }
 
-    .hero h1 .accent {
-      background: linear-gradient(135deg, var(--accent), var(--accent-lt)) !important;
-      -webkit-background-clip: text !important;
-      -webkit-text-fill-color: transparent !important;
-      background-clip: text !important;
-    }
-
     .hero-sub {
-      font-size: 1.15rem !important;
+      font-size: clamp(1rem, 1.8vw, 1.15rem) !important;
       color: var(--muted) !important;
-      max-width: 620px !important;
-      line-height: 1.7 !important;
+      max-width: 560px !important;
+      line-height: 1.75 !important;
       margin-bottom: 2.5rem !important;
     }
 
     .hero-benefits {
       list-style: none !important;
-      display: flex !important;
-      flex-direction: column !important;
-      gap: 0.6rem !important;
-      margin-bottom: 2.5rem !important;
+      display: grid !important;
+      grid-template-columns: 1fr 1fr !important;
+      gap: 0.55rem 1.5rem !important;
+      margin-bottom: 2.75rem !important;
+      max-width: 460px !important;
     }
 
     .hero-benefits li {
-      font-size: 0.95rem !important;
+      font-size: 0.88rem !important;
       color: var(--muted) !important;
       display: flex !important;
       align-items: center !important;
-      gap: 0.6rem !important;
+      gap: 0.5rem !important;
     }
 
     .hero-benefits li::before {
       content: '✓' !important;
       color: var(--green) !important;
       font-weight: 700 !important;
-      font-size: 0.9rem !important;
       flex-shrink: 0 !important;
     }
 
     .hero-ctas {
       display: flex !important;
-      gap: 1rem !important;
+      gap: 0.85rem !important;
       flex-wrap: wrap !important;
     }
 
-    /* BG glow */
-    .hero-glow {
-      position: absolute !important;
-      top: -10% !important;
-      right: -15% !important;
-      width: 600px !important;
-      height: 600px !important;
-      border-radius: 50% !important;
-      background: radial-gradient(circle, rgba(108,99,255,0.15) 0%, transparent 70%) !important;
-      pointer-events: none !important;
-    }
-
     /* ============================================================
-       SECTION 2 — EL PROBLEMA
+       MARQUEE
     ============================================================ */
-    .problema-grid {
-      display: grid !important;
-      grid-template-columns: 1fr 1fr !important;
-      gap: 3rem !important;
-      align-items: start !important;
-      margin-top: 3rem !important;
+    .marquee-wrap {
+      overflow: hidden !important;
+      padding: 1.5rem 0 !important;
+      border-block: 1px solid var(--border) !important;
+      mask-image: linear-gradient(90deg, transparent, black 8%, black 92%, transparent) !important;
+      -webkit-mask-image: linear-gradient(90deg, transparent, black 8%, black 92%, transparent) !important;
     }
 
-    .problema-list {
-      list-style: none !important;
+    .marquee-track {
       display: flex !important;
-      flex-direction: column !important;
-      gap: 0.85rem !important;
+      gap: 2.5rem !important;
+      width: max-content !important;
+      animation: mq 28s linear infinite !important;
     }
 
-    .problema-list li {
-      font-size: 1rem !important;
-      color: var(--muted) !important;
-      padding-left: 1.4rem !important;
-      position: relative !important;
-    }
+    @keyframes mq { from { transform: translateX(0); } to { transform: translateX(-50%); } }
 
-    .problema-list li::before {
-      content: '→' !important;
-      position: absolute !important;
-      left: 0 !important;
-      color: var(--red) !important;
-      font-weight: 700 !important;
-    }
-
-    .blockquote {
-      border-left: 3px solid var(--accent) !important;
-      padding-left: 1.5rem !important;
-      margin-top: 2rem !important;
-    }
-
-    .blockquote p {
-      font-size: 1.2rem !important;
-      font-style: italic !important;
-      color: var(--white) !important;
-      line-height: 1.6 !important;
-    }
-
-    /* ============================================================
-       SECTION 3 — COSTO DE NO HACER NADA
-    ============================================================ */
-    .costo-grid {
-      display: grid !important;
-      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)) !important;
-      gap: 1.25rem !important;
-      margin-top: 3rem !important;
-    }
-
-    .costo-card {
-      background: linear-gradient(145deg, var(--bg-card), var(--bg-card2)) !important;
-      border: 1px solid var(--border) !important;
-      border-radius: 12px !important;
-      padding: 1.5rem !important;
-      transition: border-color 0.3s, transform 0.3s !important;
-    }
-
-    .costo-card:hover {
-      border-color: var(--accent) !important;
-      transform: translateY(-4px) !important;
-    }
-
-    .costo-card .costo-area {
-      font-family: var(--font-b) !important;
-      font-size: 0.7rem !important;
+    .marquee-item {
+      display: flex !important;
+      align-items: center !important;
+      gap: 0.6rem !important;
+      font-size: 0.72rem !important;
       font-weight: 700 !important;
       letter-spacing: 0.12em !important;
       text-transform: uppercase !important;
+      color: var(--muted) !important;
+      white-space: nowrap !important;
+    }
+
+    .marquee-item .sep { color: var(--accent) !important; }
+
+    /* ============================================================
+       SCROLL REVEAL
+    ============================================================ */
+    .reveal {
+      opacity: 0 !important;
+      transform: translateY(26px) !important;
+      transition: opacity 0.65s var(--ease), transform 0.65s var(--ease) !important;
+    }
+
+    .reveal.is-visible { opacity: 1 !important; transform: translateY(0) !important; }
+    .reveal[data-split] { opacity: 1 !important; transform: none !important; }
+
+    .reveal[data-delay="1"] { transition-delay: 0.1s !important; }
+    .reveal[data-delay="2"] { transition-delay: 0.2s !important; }
+    .reveal[data-delay="3"] { transition-delay: 0.3s !important; }
+    .reveal[data-delay="4"] { transition-delay: 0.4s !important; }
+    .reveal[data-delay="5"] { transition-delay: 0.5s !important; }
+
+    /* ============================================================
+       PROBLEMA
+    ============================================================ */
+    .problema-inner {
+      display: grid !important;
+      grid-template-columns: 1fr 1fr !important;
+      gap: 4rem !important;
+      align-items: start !important;
+      margin-top: 3.5rem !important;
+    }
+
+    .arrow-list {
+      list-style: none !important;
+      display: flex !important;
+      flex-direction: column !important;
+      gap: 0.75rem !important;
+    }
+
+    .arrow-list li {
+      display: flex !important;
+      align-items: flex-start !important;
+      gap: 0.75rem !important;
+      font-size: 0.93rem !important;
+      color: var(--muted) !important;
+      padding: 0.7rem 0.9rem !important;
+      border-radius: 8px !important;
+      border: 1px solid transparent !important;
+      transition: border-color 0.2s, background 0.2s !important;
+    }
+
+    .arrow-list li:hover { border-color: var(--border) !important; background: var(--card) !important; }
+
+    .arrow-list li .ic { color: var(--red) !important; flex-shrink: 0 !important; }
+
+    .impact-block {
+      margin-top: 2.5rem !important;
+      padding: 2rem !important;
+      border-left: 3px solid var(--accent) !important;
+      background: var(--card) !important;
+      border-radius: 0 12px 12px 0 !important;
+    }
+
+    .impact-block p {
+      font-size: 1.1rem !important;
+      font-style: italic !important;
+      color: var(--white) !important;
+      line-height: 1.65 !important;
+    }
+
+    /* ============================================================
+       COSTO
+    ============================================================ */
+    .costo-grid {
+      display: grid !important;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)) !important;
+      gap: 1.15rem !important;
+      margin-top: 3.5rem !important;
+    }
+
+    .costo-card {
+      background: var(--card) !important;
+      border: 1px solid var(--border) !important;
+      border-radius: 14px !important;
+      padding: 1.5rem !important;
+      transition: border-color 0.25s, transform 0.3s var(--ease), box-shadow 0.3s !important;
+    }
+
+    @supports (backdrop-filter: blur(10px)) {
+      .costo-card {
+        background: rgba(255,255,255,0.03) !important;
+        backdrop-filter: blur(10px) !important;
+        -webkit-backdrop-filter: blur(10px) !important;
+      }
+    }
+
+    .costo-card:hover {
+      border-color: rgba(108,99,255,0.4) !important;
+      transform: translateY(-5px) !important;
+      box-shadow: 0 12px 40px rgba(108,99,255,0.12) !important;
+    }
+
+    .costo-label {
+      font-size: 0.66rem !important;
+      font-weight: 700 !important;
+      letter-spacing: 0.14em !important;
+      text-transform: uppercase !important;
       color: var(--accent) !important;
       margin-bottom: 0.5rem !important;
+      display: block !important;
     }
 
     .costo-card h4 {
       font-family: var(--font-h) !important;
-      font-size: 1.3rem !important;
+      font-size: 1.25rem !important;
       color: var(--white) !important;
-      margin-bottom: 0.5rem !important;
+      margin-bottom: 0.4rem !important;
     }
 
-    .costo-card p {
-      font-size: 0.9rem !important;
-      color: var(--muted) !important;
-      line-height: 1.5 !important;
-    }
+    .costo-card p { font-size: 0.86rem !important; color: var(--muted) !important; line-height: 1.5 !important; }
 
-    .resultado-box {
-      margin-top: 2.5rem !important;
-      background: rgba(248,113,113,0.08) !important;
-      border: 1px solid rgba(248,113,113,0.25) !important;
-      border-radius: 12px !important;
-      padding: 1.5rem 2rem !important;
+    .resultado-strip {
       display: flex !important;
       gap: 2rem !important;
       flex-wrap: wrap !important;
+      align-items: center !important;
+      justify-content: center !important;
+      margin-top: 2.5rem !important;
+      padding: 1.5rem 2rem !important;
+      border-radius: 12px !important;
+      background: rgba(248,113,113,0.07) !important;
+      border: 1px solid rgba(248,113,113,0.2) !important;
     }
 
-    .resultado-box span {
+    .resultado-strip span {
       font-family: var(--font-h) !important;
-      font-size: 1.4rem !important;
+      font-size: 1.5rem !important;
       color: var(--red) !important;
       letter-spacing: 0.04em !important;
     }
 
     /* ============================================================
-       SECTION 4 — PROMESA
+       PROMESA
     ============================================================ */
     .promesa-cols {
       display: grid !important;
       grid-template-columns: 1fr 1fr !important;
-      gap: 3rem !important;
-      margin-top: 3rem !important;
+      gap: 4rem !important;
+      margin-top: 3.5rem !important;
       align-items: start !important;
     }
 
-    .tech-pills {
-      display: flex !important;
-      flex-wrap: wrap !important;
-      gap: 0.6rem !important;
-      margin-bottom: 2rem !important;
-    }
+    .pills { display: flex !important; flex-wrap: wrap !important; gap: 0.5rem !important; margin-bottom: 1.5rem !important; }
 
     .pill {
-      background: rgba(108,99,255,0.12) !important;
-      border: 1px solid rgba(108,99,255,0.3) !important;
+      font-size: 0.78rem !important;
+      font-weight: 600 !important;
+      color: var(--accent3) !important;
+      background: rgba(167,139,250,0.1) !important;
+      border: 1px solid rgba(167,139,250,0.22) !important;
       border-radius: 999px !important;
-      padding: 0.35rem 0.9rem !important;
-      font-size: 0.85rem !important;
-      color: var(--accent-lt) !important;
-      font-family: var(--font-b) !important;
+      padding: 0.28rem 0.8rem !important;
     }
 
-    .check-list {
-      list-style: none !important;
-      display: flex !important;
-      flex-direction: column !important;
-      gap: 0.7rem !important;
-    }
+    .check-list { list-style: none !important; display: flex !important; flex-direction: column !important; gap: 0.7rem !important; }
 
     .check-list li {
-      font-size: 1rem !important;
+      font-size: 0.93rem !important;
       color: var(--muted) !important;
       display: flex !important;
-      align-items: center !important;
+      align-items: flex-start !important;
       gap: 0.6rem !important;
     }
 
-    .check-list li::before {
-      content: '✓' !important;
-      color: var(--green) !important;
-      font-weight: 700 !important;
-      flex-shrink: 0 !important;
-    }
+    .check-list li::before { content: '✓' !important; color: var(--green) !important; font-weight: 700 !important; flex-shrink: 0 !important; margin-top: 1px !important; }
 
     /* ============================================================
-       SECTION 5 — PROCESO
+       PROCESO
     ============================================================ */
-    .proceso-steps {
-      display: flex !important;
-      flex-direction: column !important;
-      gap: 0 !important;
-      margin-top: 3rem !important;
-      position: relative !important;
-    }
+    .timeline { margin-top: 4rem !important; position: relative !important; }
 
-    .proceso-steps::before {
+    .timeline::before {
       content: '' !important;
       position: absolute !important;
       left: 28px !important;
-      top: 0 !important;
-      bottom: 0 !important;
+      top: 28px !important;
+      bottom: 28px !important;
       width: 2px !important;
-      background: linear-gradient(180deg, var(--accent), transparent) !important;
+      background: linear-gradient(180deg, var(--accent) 0%, var(--accent2) 70%, transparent 100%) !important;
+      opacity: 0.35 !important;
     }
 
     .paso {
       display: grid !important;
       grid-template-columns: 60px 1fr !important;
-      gap: 1.5rem !important;
-      padding: 2rem 0 !important;
-      position: relative !important;
-    }
-
-    .paso:not(:last-child) {
+      gap: 2rem !important;
+      padding: 2.5rem 0 !important;
       border-bottom: 1px solid var(--border) !important;
     }
+
+    .paso:last-child { border-bottom: none !important; }
 
     .paso-num {
       width: 56px !important;
       height: 56px !important;
       border-radius: 50% !important;
-      background: linear-gradient(135deg, var(--accent), var(--accent-lt)) !important;
+      background: linear-gradient(135deg, var(--accent), var(--accent3)) !important;
       display: flex !important;
       align-items: center !important;
       justify-content: center !important;
       font-family: var(--font-h) !important;
-      font-size: 1.4rem !important;
-      color: var(--white) !important;
+      font-size: 1.5rem !important;
+      color: #fff !important;
       flex-shrink: 0 !important;
       position: relative !important;
       z-index: 2 !important;
-      box-shadow: 0 0 20px rgba(108,99,255,0.3) !important;
+      box-shadow: 0 0 24px rgba(108,99,255,0.3) !important;
     }
 
-    .paso-content h3 {
-      font-family: var(--font-h) !important;
-      font-size: 1.6rem !important;
-      color: var(--white) !important;
-      margin-bottom: 0.75rem !important;
-    }
+    .paso h3 { font-family: var(--font-h) !important; font-size: 1.55rem !important; color: var(--white) !important; margin-bottom: 0.7rem !important; }
+    .paso p, .paso li { font-size: 0.9rem !important; color: var(--muted) !important; line-height: 1.7 !important; }
 
-    .paso-content p, .paso-content li {
-      font-size: 0.95rem !important;
-      color: var(--muted) !important;
-      line-height: 1.7 !important;
-    }
+    .paso-list { list-style: none !important; display: flex !important; flex-direction: column !important; gap: 0.3rem !important; margin-top: 0.5rem !important; }
 
-    .paso-list {
-      list-style: none !important;
-      display: flex !important;
-      flex-direction: column !important;
-      gap: 0.4rem !important;
-      margin-top: 0.5rem !important;
-    }
+    .paso-list li { display: flex !important; align-items: center !important; gap: 0.5rem !important; }
+    .paso-list li::before { content: '·' !important; color: var(--accent) !important; font-weight: 900 !important; font-size: 1.2rem !important; }
 
-    .paso-list li::before {
-      content: '·  ' !important;
-      color: var(--accent) !important;
-    }
-
-    .nota-paso {
-      margin-top: 0.75rem !important;
-      font-style: italic !important;
-      color: var(--accent-lt) !important;
-      font-size: 0.9rem !important;
-    }
+    .paso-note { margin-top: 0.75rem !important; font-style: italic !important; color: var(--accent3) !important; font-size: 0.86rem !important; }
 
     /* ============================================================
-       SECTION 6 — OFERTA
+       OFERTA — TILT GLASS CARDS
     ============================================================ */
     .oferta-grid {
       display: grid !important;
-      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)) !important;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)) !important;
       gap: 1.5rem !important;
-      margin-top: 3rem !important;
+      margin-top: 3.5rem !important;
     }
 
     .oferta-card {
-      background: linear-gradient(145deg, var(--bg-card), var(--bg-card2)) !important;
+      background: var(--card) !important;
       border: 1px solid var(--border) !important;
-      border-radius: 16px !important;
+      border-radius: 18px !important;
       padding: 2rem !important;
-      transition: border-color 0.3s, transform 0.3s, box-shadow 0.3s !important;
       position: relative !important;
       overflow: hidden !important;
+      transform-style: preserve-3d !important;
+      transition: box-shadow 0.3s !important;
+      will-change: transform !important;
+    }
+
+    @supports (backdrop-filter: blur(12px)) {
+      .oferta-card {
+        background: rgba(255,255,255,0.03) !important;
+        backdrop-filter: blur(12px) !important;
+        -webkit-backdrop-filter: blur(12px) !important;
+      }
     }
 
     .oferta-card::before {
       content: '' !important;
       position: absolute !important;
-      top: 0 !important;
-      left: 0 !important;
-      right: 0 !important;
-      height: 3px !important;
-      background: linear-gradient(90deg, var(--accent), var(--accent-lt)) !important;
+      inset: 0 !important;
+      border-radius: 18px !important;
+      padding: 1px !important;
+      background: linear-gradient(135deg, var(--accent), var(--accent2)) !important;
+      -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0) !important;
+      -webkit-mask-composite: xor !important;
+      mask-composite: exclude !important;
       opacity: 0 !important;
       transition: opacity 0.3s !important;
     }
 
-    .oferta-card:hover {
-      border-color: var(--accent) !important;
-      transform: translateY(-6px) !important;
-      box-shadow: 0 12px 40px rgba(108,99,255,0.2) !important;
+    .oferta-card:hover::before { opacity: 1 !important; }
+    .oferta-card:hover { box-shadow: 0 20px 60px rgba(108,99,255,0.15) !important; }
+
+    .card-glow {
+      position: absolute !important;
+      width: 220px !important;
+      height: 220px !important;
+      border-radius: 50% !important;
+      background: radial-gradient(circle, rgba(108,99,255,0.14) 0%, transparent 70%) !important;
+      pointer-events: none !important;
+      transform: translate(-50%, -50%) !important;
+      opacity: 0 !important;
+      transition: opacity 0.3s !important;
     }
 
-    .oferta-card:hover::before {
-      opacity: 1 !important;
-    }
+    .oferta-card:hover .card-glow { opacity: 1 !important; }
 
-    .oferta-icon {
-      font-size: 2rem !important;
-      margin-bottom: 1rem !important;
-      display: block !important;
-    }
+    .oferta-icon { font-size: 1.75rem !important; margin-bottom: 1.1rem !important; display: block !important; }
+    .oferta-card h3 { font-family: var(--font-h) !important; font-size: 1.35rem !important; color: var(--white) !important; margin-bottom: 0.55rem !important; }
+    .oferta-card > p { font-size: 0.86rem !important; color: var(--muted) !important; line-height: 1.6 !important; margin-bottom: 0.9rem !important; }
 
-    .oferta-card h3 {
-      font-family: var(--font-h) !important;
-      font-size: 1.4rem !important;
-      color: var(--white) !important;
-      margin-bottom: 0.75rem !important;
-    }
-
-    .oferta-card p {
-      font-size: 0.9rem !important;
-      color: var(--muted) !important;
-      margin-bottom: 1rem !important;
-      line-height: 1.6 !important;
-    }
-
-    .oferta-tags {
-      display: flex !important;
-      flex-wrap: wrap !important;
-      gap: 0.4rem !important;
-      margin-bottom: 1rem !important;
-    }
+    .tags { display: flex !important; flex-wrap: wrap !important; gap: 0.35rem !important; margin-bottom: 0.9rem !important; }
 
     .tag {
-      font-size: 0.75rem !important;
-      color: var(--accent-lt) !important;
+      font-size: 0.7rem !important;
+      font-weight: 600 !important;
+      color: var(--accent) !important;
       background: rgba(108,99,255,0.1) !important;
       border: 1px solid rgba(108,99,255,0.2) !important;
       border-radius: 4px !important;
-      padding: 0.2rem 0.5rem !important;
-      font-family: var(--font-b) !important;
+      padding: 0.17rem 0.42rem !important;
     }
 
     .oferta-tagline {
-      font-size: 0.85rem !important;
+      font-size: 0.8rem !important;
       font-style: italic !important;
-      color: var(--accent-lt) !important;
-      line-height: 1.4 !important;
+      color: var(--accent3) !important;
       border-top: 1px solid var(--border) !important;
-      padding-top: 0.75rem !important;
-      margin-top: 0.5rem !important;
+      padding-top: 0.7rem !important;
     }
 
     /* ============================================================
-       SECTION 7 — DIFERENCIADOR
+       DIFERENCIADOR
     ============================================================ */
-    .dif-box {
-      background: linear-gradient(145deg, var(--bg-card), var(--bg-card2)) !important;
-      border: 1px solid var(--border) !important;
-      border-radius: 16px !important;
-      padding: 3rem !important;
-      max-width: 720px !important;
-      margin: 3rem auto 0 !important;
-      text-align: center !important;
-    }
+    .dif-center { max-width: 780px !important; margin: 3.5rem auto 0 !important; text-align: center !important; }
 
-    .dif-box p {
-      font-size: 1.05rem !important;
-      color: var(--muted) !important;
-      line-height: 1.7 !important;
-      margin-bottom: 1.5rem !important;
-    }
+    .dif-center p { font-size: 1rem !important; color: var(--muted) !important; line-height: 1.8 !important; margin-bottom: 1.15rem !important; }
+    .bad { color: var(--red) !important; font-style: italic !important; }
+    .good { color: var(--green) !important; font-style: italic !important; }
 
     .impact-phrase {
       font-family: var(--font-h) !important;
-      font-size: clamp(1.5rem, 3.5vw, 2.2rem) !important;
-      background: linear-gradient(135deg, var(--accent), var(--accent-lt)) !important;
-      -webkit-background-clip: text !important;
-      -webkit-text-fill-color: transparent !important;
-      background-clip: text !important;
-      line-height: 1.2 !important;
+      font-size: clamp(1.6rem, 3.5vw, 2.4rem) !important;
+      line-height: 1.15 !important;
+      margin-top: 2rem !important;
       display: block !important;
-      margin-top: 1.5rem !important;
     }
 
     /* ============================================================
-       SECTION 8 — PERFIL CLIENTE
+       CLIENTE IDEAL
     ============================================================ */
     .cliente-grid {
       display: grid !important;
-      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)) !important;
+      grid-template-columns: repeat(auto-fit, minmax(270px, 1fr)) !important;
       gap: 1rem !important;
-      margin-top: 3rem !important;
+      margin-top: 3.5rem !important;
     }
 
     .cliente-item {
       display: flex !important;
       align-items: flex-start !important;
-      gap: 0.75rem !important;
-      background: rgba(108,99,255,0.05) !important;
+      gap: 0.85rem !important;
+      padding: 1.2rem !important;
+      background: var(--card) !important;
       border: 1px solid var(--border) !important;
-      border-radius: 10px !important;
-      padding: 1.25rem !important;
-      transition: border-color 0.3s !important;
+      border-radius: 12px !important;
+      transition: border-color 0.2s !important;
     }
 
-    .cliente-item:hover {
-      border-color: var(--accent) !important;
+    @supports (backdrop-filter: blur(8px)) {
+      .cliente-item {
+        background: rgba(255,255,255,0.025) !important;
+        backdrop-filter: blur(8px) !important;
+        -webkit-backdrop-filter: blur(8px) !important;
+      }
     }
 
-    .cliente-check {
-      color: var(--green) !important;
-      font-size: 1.1rem !important;
-      font-weight: 700 !important;
-      flex-shrink: 0 !important;
-      margin-top: 0.1rem !important;
-    }
-
-    .cliente-item p {
-      font-size: 0.95rem !important;
-      color: var(--muted) !important;
-      line-height: 1.5 !important;
-    }
+    .cliente-item:hover { border-color: rgba(108,99,255,0.35) !important; }
+    .cliente-check { color: var(--green) !important; font-weight: 700 !important; font-size: 1rem !important; flex-shrink: 0 !important; }
+    .cliente-item p { font-size: 0.9rem !important; color: var(--muted) !important; line-height: 1.5 !important; }
 
     /* ============================================================
-       SECTION 9 — FAQ
+       FAQ
     ============================================================ */
-    .faq-list {
-      max-width: 720px !important;
-      margin: 3rem auto 0 !important;
-      display: flex !important;
-      flex-direction: column !important;
-      gap: 0 !important;
-    }
+    .faq-list { max-width: 740px !important; margin: 3.5rem auto 0 !important; }
+    .faq-item { border-bottom: 1px solid var(--border) !important; }
 
-    .faq-item {
-      border-bottom: 1px solid var(--border) !important;
-    }
-
-    .faq-trigger {
+    .faq-btn {
       width: 100% !important;
       background: transparent !important;
       border: none !important;
@@ -870,7 +756,7 @@
       gap: 1rem !important;
     }
 
-    .faq-trigger span {
+    .faq-btn span {
       font-family: var(--font-b) !important;
       font-size: 1rem !important;
       font-weight: 600 !important;
@@ -879,158 +765,160 @@
     }
 
     .faq-icon {
-      width: 24px !important;
-      height: 24px !important;
+      width: 26px !important;
+      height: 26px !important;
       border-radius: 50% !important;
       border: 1.5px solid var(--border) !important;
       display: flex !important;
       align-items: center !important;
       justify-content: center !important;
       flex-shrink: 0 !important;
-      font-size: 1rem !important;
       color: var(--accent) !important;
-      transition: transform 0.3s, border-color 0.3s !important;
+      font-size: 1.1rem !important;
       font-family: var(--font-b) !important;
+      transition: transform 0.3s var(--ease), border-color 0.2s !important;
     }
 
-    .faq-item.open .faq-icon {
-      transform: rotate(45deg) !important;
-      border-color: var(--accent) !important;
-    }
-
-    .faq-body {
-      max-height: 0 !important;
-      overflow: hidden !important;
-      transition: max-height 0.35s ease, padding 0.35s ease !important;
-    }
-
-    .faq-item.open .faq-body {
-      max-height: 200px !important;
-    }
-
-    .faq-body p {
-      font-size: 0.95rem !important;
-      color: var(--muted) !important;
-      padding-bottom: 1.25rem !important;
-      line-height: 1.7 !important;
-    }
+    .faq-item.open .faq-icon { transform: rotate(45deg) !important; border-color: var(--accent) !important; }
+    .faq-body { max-height: 0 !important; overflow: hidden !important; transition: max-height 0.38s var(--ease) !important; }
+    .faq-item.open .faq-body { max-height: 200px !important; }
+    .faq-body p { font-size: 0.91rem !important; color: var(--muted) !important; padding-bottom: 1.4rem !important; line-height: 1.75 !important; }
 
     /* ============================================================
-       SECTION 10 — CTA FINAL + FORMULARIO
+       CTA FINAL + FORM
     ============================================================ */
     .cta-final {
-      background: linear-gradient(135deg, rgba(108,99,255,0.08) 0%, rgba(167,139,250,0.05) 100%) !important;
-      border-top: 1px solid var(--border) !important;
-      padding: 7rem 0 !important;
+      padding: 8rem 0 !important;
+      position: relative !important;
+      overflow: hidden !important;
     }
 
-    .cta-final-inner {
-      text-align: center !important;
-      max-width: 680px !important;
-      margin: 0 auto 4rem !important;
+    .cta-final::before {
+      content: '' !important;
+      position: absolute !important;
+      top: -30% !important;
+      left: 50% !important;
+      transform: translateX(-50%) !important;
+      width: 800px !important;
+      height: 800px !important;
+      border-radius: 50% !important;
+      background: radial-gradient(circle, rgba(108,99,255,0.07) 0%, transparent 70%) !important;
+      pointer-events: none !important;
     }
 
-    .cta-final-inner h2 {
-      font-size: clamp(2rem, 5vw, 3.5rem) !important;
-      color: var(--white) !important;
-      margin-bottom: 1.25rem !important;
-    }
-
-    .cta-final-inner p {
-      font-size: 1.05rem !important;
-      color: var(--muted) !important;
-      line-height: 1.7 !important;
-      margin-bottom: 1.5rem !important;
-    }
+    .cta-top { text-align: center !important; max-width: 680px !important; margin: 0 auto 3.5rem !important; }
+    .cta-top h2 { font-size: clamp(2rem, 5vw, 3.8rem) !important; margin-bottom: 1rem !important; }
+    .cta-top p { font-size: 1rem !important; color: var(--muted) !important; line-height: 1.75 !important; }
 
     .cta-checks {
       display: flex !important;
       flex-wrap: wrap !important;
-      gap: 0.75rem 1.5rem !important;
+      gap: 0.55rem 1.5rem !important;
       justify-content: center !important;
-      margin-bottom: 2.5rem !important;
+      margin: 1.75rem 0 !important;
     }
 
     .cta-checks span {
-      font-size: 0.9rem !important;
+      font-size: 0.84rem !important;
       color: var(--muted) !important;
       display: flex !important;
       align-items: center !important;
       gap: 0.4rem !important;
     }
 
-    .cta-checks span::before {
-      content: '✓' !important;
-      color: var(--green) !important;
-      font-weight: 700 !important;
+    .cta-checks span::before { content: '✓' !important; color: var(--green) !important; font-weight: 700 !important; }
+
+    .hormozi {
+      max-width: 760px !important;
+      margin: 0 auto 3.5rem !important;
+      border: 1px solid rgba(108,99,255,0.3) !important;
+      border-radius: 16px !important;
+      padding: 2rem 2.5rem !important;
+      background: rgba(108,99,255,0.06) !important;
+      text-align: center !important;
     }
 
-    /* FORM */
-    .form-card {
-      background: linear-gradient(145deg, var(--bg-card), var(--bg-card2)) !important;
+    .hormozi .h-label {
+      font-size: 0.66rem !important;
+      font-weight: 700 !important;
+      letter-spacing: 0.16em !important;
+      text-transform: uppercase !important;
+      color: var(--accent) !important;
+      display: block !important;
+      margin-bottom: 0.6rem !important;
+    }
+
+    .hormozi h3 { font-family: var(--font-h) !important; font-size: clamp(1.4rem, 2.5vw, 2rem) !important; color: var(--white) !important; margin-bottom: 1.25rem !important; }
+
+    .h-steps {
+      display: flex !important;
+      align-items: center !important;
+      justify-content: center !important;
+      gap: 0.5rem !important;
+      flex-wrap: wrap !important;
+      margin-bottom: 1rem !important;
+    }
+
+    .h-step {
+      background: linear-gradient(135deg, var(--accent), var(--accent3)) !important;
+      color: #fff !important;
+      font-size: 0.82rem !important;
+      font-weight: 700 !important;
+      padding: 0.4rem 1.1rem !important;
+      border-radius: 999px !important;
+    }
+
+    .h-arr { color: var(--border) !important; font-size: 1.1rem !important; }
+
+    .hormozi p { font-size: 0.88rem !important; color: var(--muted) !important; max-width: 520px !important; margin: 0 auto !important; line-height: 1.65 !important; }
+
+    .form-wrap {
+      background: var(--card) !important;
       border: 1px solid var(--border) !important;
-      border-radius: 20px !important;
+      border-radius: 22px !important;
       padding: 3rem !important;
       max-width: 600px !important;
       margin: 0 auto !important;
     }
 
-    .form-title {
-      font-family: var(--font-h) !important;
-      font-size: 1.8rem !important;
-      color: var(--white) !important;
-      margin-bottom: 0.5rem !important;
-      text-align: center !important;
+    @supports (backdrop-filter: blur(16px)) {
+      .form-wrap {
+        background: rgba(255,255,255,0.03) !important;
+        backdrop-filter: blur(16px) !important;
+        -webkit-backdrop-filter: blur(16px) !important;
+      }
     }
 
-    .form-sub {
-      font-size: 0.9rem !important;
-      color: var(--muted) !important;
-      text-align: center !important;
-      margin-bottom: 2rem !important;
-    }
+    .form-title { font-family: var(--font-h) !important; font-size: 2rem !important; color: var(--white) !important; text-align: center !important; margin-bottom: 0.35rem !important; }
+    .form-sub { font-size: 0.86rem !important; color: var(--muted) !important; text-align: center !important; margin-bottom: 2rem !important; }
 
-    .form-group {
-      display: flex !important;
-      flex-direction: column !important;
-      gap: 0.4rem !important;
-      margin-bottom: 1.25rem !important;
-    }
+    .form-row { display: grid !important; grid-template-columns: 1fr 1fr !important; gap: 1rem !important; }
+
+    .form-group { display: flex !important; flex-direction: column !important; gap: 0.35rem !important; margin-bottom: 1.1rem !important; }
 
     .form-group label {
-      font-size: 0.85rem !important;
-      font-weight: 600 !important;
+      font-size: 0.72rem !important;
+      font-weight: 700 !important;
       color: var(--muted) !important;
-      letter-spacing: 0.05em !important;
+      letter-spacing: 0.07em !important;
+      text-transform: uppercase !important;
     }
 
     .form-group input,
     .form-group select,
     .form-group textarea {
+      width: 100% !important;
       background: rgba(255,255,255,0.04) !important;
       border: 1.5px solid var(--border) !important;
-      border-radius: 8px !important;
+      border-radius: 10px !important;
       padding: 0.8rem 1rem !important;
       font-family: var(--font-b) !important;
-      font-size: 0.95rem !important;
+      font-size: 0.9rem !important;
       color: var(--white) !important;
       outline: none !important;
-      transition: border-color 0.2s, background 0.2s !important;
-      width: 100% !important;
+      transition: border-color 0.2s, background 0.2s, box-shadow 0.2s !important;
       -webkit-appearance: none !important;
       appearance: none !important;
-    }
-
-    .form-group select {
-      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%236C63FF' stroke-width='2' fill='none' stroke-linecap='round'/%3E%3C/svg%3E") !important;
-      background-repeat: no-repeat !important;
-      background-position: right 1rem center !important;
-      padding-right: 2.5rem !important;
-    }
-
-    .form-group select option {
-      background: var(--bg-card) !important;
-      color: var(--white) !important;
     }
 
     .form-group input:focus,
@@ -1038,226 +926,130 @@
     .form-group textarea:focus {
       border-color: var(--accent) !important;
       background: rgba(108,99,255,0.06) !important;
+      box-shadow: 0 0 0 3px rgba(108,99,255,0.12) !important;
     }
 
     .form-group input::placeholder,
-    .form-group textarea::placeholder {
-      color: rgba(184,181,208,0.4) !important;
+    .form-group textarea::placeholder { color: rgba(139,133,184,0.4) !important; }
+
+    .form-group select {
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%236C63FF' stroke-width='2' fill='none' stroke-linecap='round'/%3E%3C/svg%3E") !important;
+      background-repeat: no-repeat !important;
+      background-position: right 1rem center !important;
+      padding-right: 2.5rem !important;
     }
 
-    .form-group textarea {
-      resize: vertical !important;
-      min-height: 100px !important;
-    }
+    .form-group select option { background: #1a1640 !important; color: #fff !important; }
+    .form-group textarea { resize: vertical !important; min-height: 90px !important; }
 
-    .form-row {
-      display: grid !important;
-      grid-template-columns: 1fr 1fr !important;
-      gap: 1rem !important;
-    }
+    html.light .form-group input,
+    html.light .form-group select,
+    html.light .form-group textarea { background: rgba(0,0,0,0.03) !important; }
 
-    .form-submit {
-      width: 100% !important;
-      padding: 1rem !important;
-      font-size: 1.05rem !important;
-      margin-top: 0.5rem !important;
-    }
+    html.light .form-group input:focus,
+    html.light .form-group select:focus,
+    html.light .form-group textarea:focus { background: rgba(91,82,232,0.05) !important; }
 
-    .form-note {
-      font-size: 0.78rem !important;
-      color: var(--muted) !important;
-      text-align: center !important;
-      margin-top: 1rem !important;
-      opacity: 0.7 !important;
-    }
+    .btn-submit { width: 100% !important; padding: 1rem !important; font-size: 1rem !important; margin-top: 0.5rem !important; }
+    .form-note { font-size: 0.72rem !important; color: var(--muted) !important; text-align: center !important; margin-top: 1rem !important; opacity: 0.6 !important; }
 
-    #form-success {
-      display: none !important;
-      text-align: center !important;
-      padding: 2rem !important;
-    }
+    #form-success { display: none !important; text-align: center !important; padding: 2rem 1rem !important; }
+    #form-success h3 { font-family: var(--font-h) !important; font-size: 2.2rem !important; color: var(--green) !important; margin-bottom: 0.75rem !important; }
+    #form-success p { font-size: 0.93rem !important; color: var(--muted) !important; line-height: 1.7 !important; }
 
-    #form-success .success-icon {
-      font-size: 3rem !important;
-      margin-bottom: 1rem !important;
-      display: block !important;
-    }
-
-    #form-success h3 {
-      font-family: var(--font-h) !important;
-      font-size: 2rem !important;
-      color: var(--green) !important;
-      margin-bottom: 0.75rem !important;
-    }
-
-    #form-success p {
-      color: var(--muted) !important;
-      font-size: 1rem !important;
-      line-height: 1.6 !important;
-    }
-
-    .cta-apoyo {
-      text-align: center !important;
-      margin-top: 2rem !important;
-    }
-
-    .cta-apoyo p {
-      font-size: 0.85rem !important;
-      color: var(--muted) !important;
-      opacity: 0.7 !important;
-      line-height: 1.7 !important;
-    }
-
-    /* ============================================================
-       HORMOZI BANNER — Sección bono
-    ============================================================ */
-    .hormozi-banner {
-      background: linear-gradient(135deg, rgba(108,99,255,0.15), rgba(167,139,250,0.1)) !important;
-      border: 1px solid rgba(108,99,255,0.4) !important;
-      border-radius: 16px !important;
-      padding: 2.5rem !important;
-      max-width: 800px !important;
-      margin: 0 auto 4rem !important;
-      text-align: center !important;
-    }
-
-    .hormozi-banner .hb-label {
-      font-size: 0.75rem !important;
-      font-weight: 700 !important;
-      letter-spacing: 0.15em !important;
-      text-transform: uppercase !important;
-      color: var(--accent) !important;
-      margin-bottom: 0.75rem !important;
-      display: block !important;
-    }
-
-    .hormozi-banner h3 {
-      font-family: var(--font-h) !important;
-      font-size: clamp(1.5rem, 3vw, 2.2rem) !important;
-      color: var(--white) !important;
-      margin-bottom: 1rem !important;
-    }
-
-    .hormozi-banner p {
-      font-size: 0.95rem !important;
-      color: var(--muted) !important;
-      max-width: 560px !important;
-      margin: 0 auto !important;
-      line-height: 1.6 !important;
-    }
-
-    .hormozi-steps {
-      display: flex !important;
-      justify-content: center !important;
-      gap: 0 !important;
-      flex-wrap: wrap !important;
-      margin: 1.75rem 0 !important;
-    }
-
-    .h-step {
-      display: flex !important;
-      align-items: center !important;
-      gap: 0.5rem !important;
-    }
-
-    .h-step-label {
-      background: linear-gradient(135deg, var(--accent), var(--accent-lt)) !important;
-      color: var(--white) !important;
-      font-family: var(--font-b) !important;
-      font-size: 0.85rem !important;
-      font-weight: 700 !important;
-      padding: 0.5rem 1.2rem !important;
-      border-radius: 999px !important;
-    }
-
-    .h-arrow {
-      color: var(--border) !important;
-      font-size: 1.2rem !important;
-      padding: 0 0.3rem !important;
-    }
+    .cta-apoyo { text-align: center !important; margin-top: 2rem !important; }
+    .cta-apoyo p { font-size: 0.8rem !important; color: var(--muted) !important; opacity: 0.6 !important; line-height: 1.8 !important; }
 
     /* ============================================================
        RESPONSIVE
     ============================================================ */
-    @media (max-width: 768px) {
-      .section { padding: 4rem 0 !important; }
-      .hero { padding: 6rem 0 4rem !important; }
-
-      .problema-grid,
-      .promesa-cols {
-        grid-template-columns: 1fr !important;
-        gap: 2rem !important;
-      }
-
-      .form-row {
-        grid-template-columns: 1fr !important;
-        gap: 0 !important;
-      }
-
-      .form-card { padding: 2rem 1.5rem !important; }
-
-      .proceso-steps::before { display: none !important; }
-
-      .paso {
-        grid-template-columns: 50px 1fr !important;
-        gap: 1rem !important;
-      }
-
-      .hero-ctas { flex-direction: column !important; }
-
-      .btn { width: 100% !important; justify-content: center !important; }
-
-      .dif-box { padding: 2rem 1.5rem !important; }
-
-      .hormozi-steps { flex-direction: column !important; align-items: center !important; }
-
-      .h-arrow { transform: rotate(90deg) !important; }
+    @media (max-width: 900px) {
+      .problema-inner,
+      .promesa-cols { grid-template-columns: 1fr !important; gap: 2.5rem !important; }
+      .hero-benefits { grid-template-columns: 1fr !important; }
     }
 
-    @media (max-width: 480px) {
+    @media (max-width: 600px) {
+      .section { padding: 5rem 0 !important; }
+      .hero { padding: 7rem 0 4rem !important; }
+      .hero h1 { font-size: clamp(2.5rem, 12vw, 3.5rem) !important; }
+      .form-row { grid-template-columns: 1fr !important; }
+      .form-wrap { padding: 1.75rem 1.25rem !important; }
+      .hero-ctas { flex-direction: column !important; }
+      .btn { width: 100% !important; justify-content: center !important; }
+      .timeline::before { display: none !important; }
+      .paso { grid-template-columns: 48px 1fr !important; gap: 1rem !important; }
       .costo-grid { grid-template-columns: 1fr !important; }
-      .oferta-grid { grid-template-columns: 1fr !important; }
-      .cliente-grid { grid-template-columns: 1fr !important; }
+      .h-steps { flex-direction: column !important; }
+      .h-arr { transform: rotate(90deg) !important; display: inline-block !important; }
     }
   </style>
 </head>
+
 <body>
+  <div class="grain" aria-hidden="true"></div>
 
   <!-- THEME TOGGLE -->
   <button id="theme-toggle" aria-label="Cambiar modo de color">
-    <span class="toggle-icon" id="toggle-icon">☀️</span>
-    <span id="toggle-label">Modo Claro</span>
+    <span class="ti" id="ti">☀️</span>
+    <span id="tl">Modo Claro</span>
   </button>
 
   <!-- ============================================================
        HERO
   ============================================================ -->
-  <section class="hero">
-    <div class="hero-glow"></div>
+  <section class="hero" id="hero">
+    <div class="hero-mesh" aria-hidden="true"></div>
+    <div class="hero-ambient" aria-hidden="true"></div>
     <div class="container">
-      <div class="hero-eyebrow fade-up">
+      <div class="hero-badge reveal">
         <span class="dot"></span>
         Isaac Salazar · AI &amp; Automatización
       </div>
-      <h1 class="fade-up">
-        Tu negocio no necesita<br />más herramientas.<br />
-        Necesita un sistema que<br /><span class="accent">genere más resultados.</span>
+      <h1 class="reveal" data-delay="1">
+        Tu negocio<br />
+        no necesita<br />
+        más herramientas.<br />
+        Necesita un sistema<br />
+        que <span class="grad-text">genere resultados.</span>
       </h1>
-      <p class="hero-sub fade-up">
-        Descubre qué está frenando el crecimiento de tu negocio y recibe una estrategia personalizada para solucionarlo utilizando Inteligencia Artificial, automatización y sistemas digitales adaptados a tu realidad.
+      <p class="hero-sub reveal" data-delay="2">
+        Descubre qué está frenando el crecimiento de tu negocio y recibe una estrategia personalizada utilizando Inteligencia Artificial, automatización y sistemas digitales adaptados a tu realidad.
       </p>
-      <ul class="hero-benefits fade-up">
-        <li>Detectamos los cuellos de botella de tu negocio</li>
-        <li>Identificamos tareas que pueden automatizarse</li>
+      <ul class="hero-benefits reveal" data-delay="3">
+        <li>Detectamos los cuellos de botella</li>
+        <li>Identificamos qué automatizar</li>
         <li>Diseñamos una estrategia personalizada</li>
         <li>Implementamos las soluciones contigo</li>
       </ul>
-      <div class="hero-ctas fade-up">
-        <a href="#cta-final" class="btn btn-primary">Solicitar Auditoría Estratégica Gratuita</a>
+      <div class="hero-ctas reveal" data-delay="4">
+        <a href="#cta" class="btn btn-primary">Solicitar Auditoría Gratuita</a>
         <a href="#proceso" class="btn btn-ghost">Ver cómo funciona →</a>
       </div>
     </div>
   </section>
+
+  <!-- MARQUEE -->
+  <div class="marquee-wrap" aria-hidden="true">
+    <div class="marquee-track">
+      <span class="marquee-item"><span class="sep">◆</span> Inteligencia Artificial</span>
+      <span class="marquee-item"><span class="sep">◆</span> Automatización</span>
+      <span class="marquee-item"><span class="sep">◆</span> Chatbots con IA</span>
+      <span class="marquee-item"><span class="sep">◆</span> Diseño Web Premium</span>
+      <span class="marquee-item"><span class="sep">◆</span> Auditoría Estratégica</span>
+      <span class="marquee-item"><span class="sep">◆</span> Sistemas Digitales</span>
+      <span class="marquee-item"><span class="sep">◆</span> Crecimiento Escalable</span>
+      <span class="marquee-item"><span class="sep">◆</span> CRM Inteligente</span>
+      <span class="marquee-item"><span class="sep">◆</span> Inteligencia Artificial</span>
+      <span class="marquee-item"><span class="sep">◆</span> Automatización</span>
+      <span class="marquee-item"><span class="sep">◆</span> Chatbots con IA</span>
+      <span class="marquee-item"><span class="sep">◆</span> Diseño Web Premium</span>
+      <span class="marquee-item"><span class="sep">◆</span> Auditoría Estratégica</span>
+      <span class="marquee-item"><span class="sep">◆</span> Sistemas Digitales</span>
+      <span class="marquee-item"><span class="sep">◆</span> Crecimiento Escalable</span>
+      <span class="marquee-item"><span class="sep">◆</span> CRM Inteligente</span>
+    </div>
+  </div>
 
   <hr class="divider" />
 
@@ -1266,33 +1058,25 @@
   ============================================================ -->
   <section class="section" id="problema">
     <div class="container">
-      <span class="section-label fade-up">El Problema</span>
-      <h2 class="section-title fade-up">
-        La mayoría de negocios no tienen<br />un problema de esfuerzo.<br />Tienen un problema de sistema.
+      <span class="eyebrow reveal">El Problema</span>
+      <h2 class="section-title reveal" data-delay="1">
+        La mayoría de negocios<br />no tienen un problema de esfuerzo.<br />Tienen un problema<br /><span class="grad-text">de sistema.</span>
       </h2>
-
-      <div class="problema-grid">
-        <div class="fade-up">
-          <p style="color:var(--muted) !important; margin-bottom:1.25rem !important; font-size:1rem !important;">
-            Mientras tú trabajas más horas...
-          </p>
-          <ul class="problema-list">
-            <li>Los mensajes quedan sin responder.</li>
-            <li>Los clientes potenciales se enfrían.</li>
-            <li>El contenido no genera ventas.</li>
-            <li>Los procesos consumen tiempo.</li>
-            <li>La información está dispersa.</li>
-            <li>Todo depende de ti.</li>
+      <div class="problema-inner">
+        <div>
+          <p style="font-size:0.72rem !important; color:var(--muted) !important; margin-bottom:1.25rem !important; letter-spacing:0.12em !important; text-transform:uppercase !important; font-weight:700 !important;">Mientras trabajas más horas...</p>
+          <ul class="arrow-list">
+            <li class="reveal" data-delay="1"><span class="ic">→</span> Los mensajes quedan sin responder.</li>
+            <li class="reveal" data-delay="2"><span class="ic">→</span> Los clientes potenciales se enfrían.</li>
+            <li class="reveal" data-delay="3"><span class="ic">→</span> El contenido no genera ventas.</li>
+            <li class="reveal" data-delay="4"><span class="ic">→</span> Los procesos consumen tiempo.</li>
+            <li class="reveal" data-delay="5"><span class="ic">→</span> Todo depende de ti.</li>
           </ul>
         </div>
-        <div class="fade-up">
-          <p style="color:var(--muted) !important; margin-bottom:1.25rem !important; font-size:1rem !important;">
-            Y mientras todo depende de ti...
-          </p>
-          <p style="font-size:1.5rem !important; font-family:var(--font-h) !important; color:var(--white) !important; line-height:1.3 !important; margin-bottom:2rem !important;">
-            El negocio no puede crecer.
-          </p>
-          <div class="blockquote">
+        <div class="reveal">
+          <p style="font-size:0.72rem !important; color:var(--muted) !important; margin-bottom:1.25rem !important; letter-spacing:0.12em !important; text-transform:uppercase !important; font-weight:700 !important;">Y mientras todo depende de ti...</p>
+          <p style="font-family:var(--font-h) !important; font-size:clamp(1.8rem,4vw,2.6rem) !important; color:var(--white) !important; line-height:1.1 !important; margin-bottom:2.5rem !important;">El negocio<br />no puede crecer.</p>
+          <div class="impact-block">
             <p>"Si tu negocio no puede funcionar sin ti, todavía no es un sistema."</p>
           </div>
         </div>
@@ -1303,42 +1087,20 @@
   <hr class="divider" />
 
   <!-- ============================================================
-       SECCIÓN 3 — EL COSTO DE NO HACER NADA
+       SECCIÓN 3 — COSTO DE NO HACER NADA
   ============================================================ -->
   <section class="section" id="costo">
     <div class="container">
-      <span class="section-label fade-up">El costo de no hacer nada</span>
-      <h2 class="section-title fade-up">Lo que probablemente<br />está pasando hoy</h2>
-
+      <span class="eyebrow reveal">El costo de no hacer nada</span>
+      <h2 class="section-title reveal" data-delay="1">Lo que probablemente<br />está pasando <span class="grad-text">hoy</span></h2>
       <div class="costo-grid">
-        <div class="costo-card fade-up">
-          <div class="costo-area">Marketing</div>
-          <h4>Contenido sin resultados</h4>
-          <p>Publicas contenido sin saber qué funciona.</p>
-        </div>
-        <div class="costo-card fade-up">
-          <div class="costo-area">Ventas</div>
-          <h4>Oportunidades perdidas</h4>
-          <p>Pierdes oportunidades por falta de seguimiento.</p>
-        </div>
-        <div class="costo-card fade-up">
-          <div class="costo-area">Operaciones</div>
-          <h4>Trabajo manual</h4>
-          <p>Repites tareas manuales todos los días.</p>
-        </div>
-        <div class="costo-card fade-up">
-          <div class="costo-area">Atención al Cliente</div>
-          <h4>Respuestas repetitivas</h4>
-          <p>Respondes siempre las mismas preguntas.</p>
-        </div>
-        <div class="costo-card fade-up">
-          <div class="costo-area">Crecimiento</div>
-          <h4>Sin datos claros</h4>
-          <p>No tienes información suficiente para tomar decisiones.</p>
-        </div>
+        <div class="costo-card reveal" data-delay="1"><span class="costo-label">Marketing</span><h4>Sin resultados claros</h4><p>Publicas contenido sin saber qué funciona.</p></div>
+        <div class="costo-card reveal" data-delay="2"><span class="costo-label">Ventas</span><h4>Oportunidades perdidas</h4><p>Pierdes prospectos por falta de seguimiento.</p></div>
+        <div class="costo-card reveal" data-delay="3"><span class="costo-label">Operaciones</span><h4>Trabajo repetitivo</h4><p>Repites tareas manuales todos los días.</p></div>
+        <div class="costo-card reveal" data-delay="4"><span class="costo-label">Atención</span><h4>Respuestas lentas</h4><p>Respondes siempre las mismas preguntas.</p></div>
+        <div class="costo-card reveal" data-delay="5"><span class="costo-label">Crecimiento</span><h4>Sin datos claros</h4><p>No tienes información para tomar decisiones.</p></div>
       </div>
-
-      <div class="resultado-box fade-up">
+      <div class="resultado-strip reveal">
         <span>Más trabajo.</span>
         <span>Más estrés.</span>
         <span>Menos crecimiento.</span>
@@ -1349,20 +1111,16 @@
   <hr class="divider" />
 
   <!-- ============================================================
-       SECCIÓN 4 — NUESTRA PROMESA
+       SECCIÓN 4 — PROMESA
   ============================================================ -->
   <section class="section" id="promesa">
     <div class="container">
-      <span class="section-label fade-up">Nuestra Promesa</span>
-      <h2 class="section-title fade-up">
-        No implementamos herramientas.<br />
-        Construimos sistemas que<br />trabajan contigo.
-      </h2>
-
+      <span class="eyebrow reveal">Nuestra Promesa</span>
+      <h2 class="section-title reveal" data-delay="1">No implementamos herramientas.<br />Construimos sistemas que<br /><span class="grad-text">trabajan contigo.</span></h2>
       <div class="promesa-cols">
-        <div class="fade-up">
-          <p style="color:var(--muted) !important; margin-bottom:1.25rem !important;">Nuestro enfoque combina:</p>
-          <div class="tech-pills">
+        <div class="reveal">
+          <p style="font-size:0.72rem !important; color:var(--muted) !important; margin-bottom:1rem !important; text-transform:uppercase !important; letter-spacing:0.1em !important; font-weight:700 !important;">Nuestro enfoque combina:</p>
+          <div class="pills">
             <span class="pill">Inteligencia Artificial</span>
             <span class="pill">Automatización</span>
             <span class="pill">Diseño Web</span>
@@ -1370,8 +1128,8 @@
             <span class="pill">Contenido Estratégico</span>
           </div>
         </div>
-        <div class="fade-up">
-          <p style="color:var(--muted) !important; margin-bottom:1.25rem !important;">Para que tu negocio pueda:</p>
+        <div class="reveal" data-delay="1">
+          <p style="font-size:0.72rem !important; color:var(--muted) !important; margin-bottom:1rem !important; text-transform:uppercase !important; letter-spacing:0.1em !important; font-weight:700 !important;">Para que tu negocio pueda:</p>
           <ul class="check-list">
             <li>Generar más oportunidades</li>
             <li>Ahorrar tiempo operativo</li>
@@ -1387,65 +1145,52 @@
   <hr class="divider" />
 
   <!-- ============================================================
-       SECCIÓN 5 — EL PROCESO
+       SECCIÓN 5 — PROCESO
   ============================================================ -->
   <section class="section" id="proceso">
     <div class="container">
-      <span class="section-label fade-up">El Proceso</span>
-      <h2 class="section-title fade-up">Cómo trabajamos</h2>
-
-      <div class="proceso-steps">
-
-        <div class="paso fade-up">
+      <span class="eyebrow reveal">El Proceso</span>
+      <h2 class="section-title reveal" data-delay="1">Cómo <span class="grad-text">trabajamos</span></h2>
+      <div class="timeline">
+        <div class="paso reveal">
           <div class="paso-num">1</div>
-          <div class="paso-content">
+          <div>
             <h3>Auditoría Estratégica</h3>
             <p>Analizamos tu negocio para detectar:</p>
             <ul class="paso-list">
               <li>Cuellos de botella</li>
               <li>Procesos ineficientes</li>
               <li>Oportunidades de automatización</li>
-              <li>Problemas de captación</li>
-              <li>Problemas de conversión</li>
+              <li>Problemas de captación y conversión</li>
             </ul>
-            <p class="nota-paso">No vendemos nada en esta etapa. Primero entendemos.</p>
+            <p class="paso-note">No vendemos nada en esta etapa. Primero entendemos.</p>
           </div>
         </div>
-
-        <div class="paso fade-up">
+        <div class="paso reveal">
           <div class="paso-num">2</div>
-          <div class="paso-content">
+          <div>
             <h3>Mapa de Oportunidades</h3>
-            <p>Identificamos:</p>
-            <ul class="paso-list">
-              <li>Qué debes automatizar</li>
-              <li>Qué debes optimizar</li>
-              <li>Qué debes eliminar</li>
-              <li>Qué puede ejecutar la IA</li>
-            </ul>
+            <p>Identificamos qué automatizar, qué optimizar, qué eliminar y qué puede ejecutar la IA.</p>
           </div>
         </div>
-
-        <div class="paso fade-up">
+        <div class="paso reveal">
           <div class="paso-num">3</div>
-          <div class="paso-content">
+          <div>
             <h3>Plan Personalizado</h3>
             <p>Diseñamos una solución adaptada a tu negocio.</p>
-            <p class="nota-paso">No usamos paquetes genéricos. Cada implementación es distinta.</p>
+            <p class="paso-note">No usamos paquetes genéricos. Cada implementación es distinta.</p>
           </div>
         </div>
-
-        <div class="paso fade-up">
+        <div class="paso reveal">
           <div class="paso-num">4</div>
-          <div class="paso-content">
+          <div>
             <h3>Implementación</h3>
-            <p>Nos encargamos de construir los sistemas necesarios. Tú te enfocas en tu negocio.</p>
+            <p>Construimos los sistemas necesarios. Tú te enfocas en tu negocio.</p>
           </div>
         </div>
-
-        <div class="paso fade-up">
+        <div class="paso reveal">
           <div class="paso-num">5</div>
-          <div class="paso-content">
+          <div>
             <h3>Optimización Continua</h3>
             <ul class="paso-list">
               <li>Medimos resultados</li>
@@ -1454,7 +1199,6 @@
             </ul>
           </div>
         </div>
-
       </div>
     </div>
   </section>
@@ -1462,70 +1206,45 @@
   <hr class="divider" />
 
   <!-- ============================================================
-       SECCIÓN 6 — LA OFERTA
+       SECCIÓN 6 — OFERTA
   ============================================================ -->
   <section class="section" id="oferta">
     <div class="container">
-      <span class="section-label fade-up">Soluciones</span>
-      <h2 class="section-title fade-up">Soluciones personalizadas<br />según las necesidades detectadas</h2>
-
+      <span class="eyebrow reveal">Soluciones</span>
+      <h2 class="section-title reveal" data-delay="1">Soluciones personalizadas<br />según las <span class="grad-text">necesidades detectadas</span></h2>
       <div class="oferta-grid">
-
-        <div class="oferta-card fade-up">
+        <div class="oferta-card reveal" data-delay="1">
+          <div class="card-glow"></div>
           <span class="oferta-icon">🤖</span>
-          <h3>IA para Creación de Contenido</h3>
+          <h3>IA para Contenido</h3>
           <p>Transformamos la creación de contenido en un proceso escalable.</p>
-          <div class="oferta-tags">
-            <span class="tag">Posts</span>
-            <span class="tag">Reels</span>
-            <span class="tag">Carruseles</span>
-            <span class="tag">Copys</span>
-            <span class="tag">Ideas</span>
-            <span class="tag">Calendarios</span>
-          </div>
+          <div class="tags"><span class="tag">Posts</span><span class="tag">Reels</span><span class="tag">Copys</span><span class="tag">Calendarios</span></div>
           <p class="oferta-tagline">La IA acelera. Nosotros dirigimos la estrategia.</p>
         </div>
-
-        <div class="oferta-card fade-up">
+        <div class="oferta-card reveal" data-delay="2">
+          <div class="card-glow"></div>
           <span class="oferta-icon">⚡</span>
           <h3>Automatizaciones</h3>
           <p>Elimina tareas repetitivas y libera tiempo para lo que importa.</p>
-          <div class="oferta-tags">
-            <span class="tag">CRM</span>
-            <span class="tag">Seguimiento</span>
-            <span class="tag">Formularios</span>
-            <span class="tag">Recordatorios</span>
-            <span class="tag">Flujos</span>
-          </div>
+          <div class="tags"><span class="tag">CRM</span><span class="tag">Seguimiento</span><span class="tag">Flujos</span><span class="tag">Integraciones</span></div>
           <p class="oferta-tagline">Menos trabajo manual. Más eficiencia.</p>
         </div>
-
-        <div class="oferta-card fade-up">
+        <div class="oferta-card reveal" data-delay="3">
+          <div class="card-glow"></div>
           <span class="oferta-icon">💬</span>
           <h3>Chatbots con IA</h3>
           <p>Atención 24/7 en todos tus canales de comunicación.</p>
-          <div class="oferta-tags">
-            <span class="tag">WhatsApp</span>
-            <span class="tag">Instagram</span>
-            <span class="tag">Web</span>
-            <span class="tag">Messenger</span>
-          </div>
-          <p class="oferta-tagline">Capturan leads. Responden preguntas. Agendan reuniones.</p>
+          <div class="tags"><span class="tag">WhatsApp</span><span class="tag">Instagram</span><span class="tag">Web</span><span class="tag">Messenger</span></div>
+          <p class="oferta-tagline">Capturan leads. Responden. Agendan reuniones.</p>
         </div>
-
-        <div class="oferta-card fade-up">
+        <div class="oferta-card reveal" data-delay="4">
+          <div class="card-glow"></div>
           <span class="oferta-icon">🌐</span>
           <h3>Desarrollo Web</h3>
           <p>Páginas diseñadas para convertir, no solo para verse bien.</p>
-          <div class="oferta-tags">
-            <span class="tag">Landing Pages</span>
-            <span class="tag">Sitios corporativos</span>
-            <span class="tag">Embudos</span>
-            <span class="tag">Sistemas internos</span>
-          </div>
-          <p class="oferta-tagline">Tu web deja de ser una tarjeta. Empieza a trabajar para ti.</p>
+          <div class="tags"><span class="tag">Landing Pages</span><span class="tag">Embudos</span><span class="tag">Corporativo</span></div>
+          <p class="oferta-tagline">Tu web empieza a trabajar para ti.</p>
         </div>
-
       </div>
     </div>
   </section>
@@ -1537,15 +1256,15 @@
   ============================================================ -->
   <section class="section" id="diferenciador">
     <div class="container">
-      <span class="section-label fade-up" style="text-align:center !important; display:block !important;">Lo que nos hace diferentes</span>
-      <div class="dif-box fade-up">
-        <p>La mayoría vende herramientas.<br /><strong>Nosotros diseñamos soluciones.</strong></p>
-        <p>No llegamos diciendo: <em style="color:var(--red) !important;">"Necesitas un chatbot."</em></p>
-        <p>Primero descubrimos: <em style="color:var(--green) !important;">"¿Cuál es el verdadero problema?"</em></p>
-        <p>Porque una automatización no sirve si el proceso está roto.<br />Y una web nueva no sirve si nadie la visita.</p>
-        <span class="impact-phrase">
-          Primero entendemos el negocio.<br />Después implementamos tecnología.
-        </span>
+      <div class="dif-center">
+        <span class="eyebrow reveal" style="text-align:center !important; display:block !important;">Lo que nos hace diferentes</span>
+        <div class="reveal" data-delay="1">
+          <p>La mayoría vende herramientas. <strong>Nosotros diseñamos soluciones.</strong></p>
+          <p>No llegamos diciendo: <span class="bad">"Necesitas un chatbot."</span></p>
+          <p>Primero descubrimos: <span class="good">"¿Cuál es el verdadero problema?"</span></p>
+          <p>Porque una automatización no sirve si el proceso está roto.<br />Y una web nueva no sirve si nadie la visita.</p>
+          <span class="impact-phrase grad-text">Primero entendemos el negocio.<br />Después implementamos tecnología.</span>
+        </div>
       </div>
     </div>
   </section>
@@ -1553,38 +1272,19 @@
   <hr class="divider" />
 
   <!-- ============================================================
-       SECCIÓN 8 — PERFIL DE CLIENTE IDEAL
+       SECCIÓN 8 — CLIENTE IDEAL
   ============================================================ -->
-  <section class="section" id="cliente-ideal">
+  <section class="section" id="cliente">
     <div class="container">
-      <span class="section-label fade-up">Para quién es esto</span>
-      <h2 class="section-title fade-up">Esta auditoría es para ti si...</h2>
-
+      <span class="eyebrow reveal">Para quién es esto</span>
+      <h2 class="section-title reveal" data-delay="1">Esta auditoría es<br /><span class="grad-text">para ti si...</span></h2>
       <div class="cliente-grid">
-        <div class="cliente-item fade-up">
-          <span class="cliente-check">✓</span>
-          <p>Tu negocio depende demasiado de ti</p>
-        </div>
-        <div class="cliente-item fade-up">
-          <span class="cliente-check">✓</span>
-          <p>Sientes que trabajas más pero creces poco</p>
-        </div>
-        <div class="cliente-item fade-up">
-          <span class="cliente-check">✓</span>
-          <p>Quieres implementar IA pero no sabes por dónde empezar</p>
-        </div>
-        <div class="cliente-item fade-up">
-          <span class="cliente-check">✓</span>
-          <p>Quieres generar más clientes sin más esfuerzo manual</p>
-        </div>
-        <div class="cliente-item fade-up">
-          <span class="cliente-check">✓</span>
-          <p>Necesitas optimizar procesos internos</p>
-        </div>
-        <div class="cliente-item fade-up">
-          <span class="cliente-check">✓</span>
-          <p>Quieres escalar sin aumentar el caos operativo</p>
-        </div>
+        <div class="cliente-item reveal" data-delay="1"><span class="cliente-check">✓</span><p>Tu negocio depende demasiado de ti</p></div>
+        <div class="cliente-item reveal" data-delay="2"><span class="cliente-check">✓</span><p>Sientes que trabajas más pero creces poco</p></div>
+        <div class="cliente-item reveal" data-delay="3"><span class="cliente-check">✓</span><p>Quieres implementar IA pero no sabes por dónde empezar</p></div>
+        <div class="cliente-item reveal" data-delay="4"><span class="cliente-check">✓</span><p>Quieres generar más clientes sin más esfuerzo manual</p></div>
+        <div class="cliente-item reveal" data-delay="5"><span class="cliente-check">✓</span><p>Necesitas optimizar procesos internos</p></div>
+        <div class="cliente-item reveal" data-delay="5"><span class="cliente-check">✓</span><p>Quieres escalar sin aumentar el caos operativo</p></div>
       </div>
     </div>
   </section>
@@ -1592,55 +1292,29 @@
   <hr class="divider" />
 
   <!-- ============================================================
-       SECCIÓN 9 — OBJECIONES / FAQ
+       SECCIÓN 9 — FAQ
   ============================================================ -->
   <section class="section" id="faq">
     <div class="container">
-      <span class="section-label fade-up" style="text-align:center !important; display:block !important;">Preguntas Frecuentes</span>
-      <h2 class="section-title fade-up" style="text-align:center !important;">Resolvemos tus dudas</h2>
-
-      <div class="faq-list fade-up">
-
+      <span class="eyebrow reveal" style="text-align:center !important; display:block !important;">FAQ</span>
+      <h2 class="section-title reveal" data-delay="1" style="text-align:center !important;">Preguntas <span class="grad-text">frecuentes</span></h2>
+      <div class="faq-list reveal">
         <div class="faq-item">
-          <button class="faq-trigger" aria-expanded="false">
-            <span>¿La auditoría tiene costo?</span>
-            <div class="faq-icon">+</div>
-          </button>
-          <div class="faq-body">
-            <p>No. La primera reunión es completamente gratuita. Sin compromiso ni obligación de contratar.</p>
-          </div>
+          <button class="faq-btn" aria-expanded="false"><span>¿La auditoría tiene costo?</span><div class="faq-icon">+</div></button>
+          <div class="faq-body"><p>No. La primera reunión es completamente gratuita, sin compromiso ni obligación de contratar.</p></div>
         </div>
-
         <div class="faq-item">
-          <button class="faq-trigger" aria-expanded="false">
-            <span>¿Trabajan con cualquier tipo de negocio?</span>
-            <div class="faq-icon">+</div>
-          </button>
-          <div class="faq-body">
-            <p>Trabajamos principalmente con negocios que ya tienen operaciones activas y desean optimizar procesos o crecer. Si tienes clientes, ventas y operaciones, podemos ayudarte.</p>
-          </div>
+          <button class="faq-btn" aria-expanded="false"><span>¿Trabajan con cualquier tipo de negocio?</span><div class="faq-icon">+</div></button>
+          <div class="faq-body"><p>Trabajamos principalmente con negocios que ya tienen operaciones activas y desean optimizar procesos o crecer. Si tienes clientes y ventas, podemos ayudarte.</p></div>
         </div>
-
         <div class="faq-item">
-          <button class="faq-trigger" aria-expanded="false">
-            <span>¿Necesito conocimientos de IA?</span>
-            <div class="faq-icon">+</div>
-          </button>
-          <div class="faq-body">
-            <p>No. Nosotros traducimos la tecnología en soluciones prácticas. Tú nos dices qué quieres lograr; nosotros nos encargamos del cómo.</p>
-          </div>
+          <button class="faq-btn" aria-expanded="false"><span>¿Necesito conocimientos de IA?</span><div class="faq-icon">+</div></button>
+          <div class="faq-body"><p>No. Nosotros traducimos la tecnología en soluciones prácticas. Tú nos dices qué quieres lograr; nosotros nos encargamos del cómo.</p></div>
         </div>
-
         <div class="faq-item">
-          <button class="faq-trigger" aria-expanded="false">
-            <span>¿Cuánto dura la auditoría?</span>
-            <div class="faq-icon">+</div>
-          </button>
-          <div class="faq-body">
-            <p>Entre 30 y 45 minutos. Aprovechamos cada minuto para entender tu situación real y darte claridad sobre los próximos pasos.</p>
-          </div>
+          <button class="faq-btn" aria-expanded="false"><span>¿Cuánto dura la auditoría?</span><div class="faq-icon">+</div></button>
+          <div class="faq-body"><p>Entre 30 y 45 minutos. Aprovechamos cada minuto para entender tu situación y darte claridad sobre los próximos pasos.</p></div>
         </div>
-
       </div>
     </div>
   </section>
@@ -1650,49 +1324,35 @@
   <!-- ============================================================
        SECCIÓN 10 — CTA FINAL + FORMULARIO
   ============================================================ -->
-  <section class="cta-final" id="cta-final">
+  <section class="section cta-final" id="cta">
     <div class="container">
-
-      <div class="cta-final-inner fade-up">
-        <span class="section-label" style="display:block !important; text-align:center !important; margin-bottom:0.75rem !important;">Auditoría Gratuita</span>
-        <h2>Recibe tu Auditoría de<br />Crecimiento con IA</h2>
+      <div class="cta-top reveal">
+        <span class="eyebrow" style="display:block !important; text-align:center !important;">Auditoría Gratuita</span>
+        <h2>Recibe tu <span class="grad-text">Auditoría de<br />Crecimiento con IA</span></h2>
         <p>En una reunión gratuita analizaremos tu negocio y te mostraremos exactamente qué mejorar.</p>
         <div class="cta-checks">
-          <span>Procesos</span>
-          <span>Marketing</span>
-          <span>Ventas</span>
-          <span>Atención al cliente</span>
-          <span>Automatización</span>
-          <span>Oportunidades con IA</span>
+          <span>Procesos</span><span>Marketing</span><span>Ventas</span>
+          <span>Atención al cliente</span><span>Automatización</span><span>Oportunidades con IA</span>
         </div>
       </div>
 
-      <!-- Hormozi banner -->
-      <div class="hormozi-banner fade-up">
-        <span class="hb-label">Nuestro método</span>
+      <div class="hormozi reveal">
+        <span class="h-label">Nuestro método</span>
         <h3>Diagnóstico → Plan → Implementación</h3>
-        <div class="hormozi-steps">
-          <div class="h-step">
-            <span class="h-step-label">Diagnóstico</span>
-          </div>
-          <span class="h-arrow">→</span>
-          <div class="h-step">
-            <span class="h-step-label">Plan</span>
-          </div>
-          <span class="h-arrow">→</span>
-          <div class="h-step">
-            <span class="h-step-label">Implementación</span>
-          </div>
+        <div class="h-steps">
+          <span class="h-step">Diagnóstico</span>
+          <span class="h-arr">→</span>
+          <span class="h-step">Plan</span>
+          <span class="h-arr">→</span>
+          <span class="h-step">Implementación</span>
         </div>
-        <p>No llegamos con soluciones genéricas. Primero entendemos tu situación, luego diseñamos un plan a medida y solo entonces implementamos.</p>
+        <p>No llegamos con soluciones genéricas. Primero entendemos tu situación, diseñamos un plan y entonces implementamos.</p>
       </div>
 
-      <!-- FORMULARIO -->
-      <div class="form-card fade-up">
+      <div class="form-wrap reveal">
         <div id="form-fields">
-          <h3 class="form-title">Agendar Auditoría Gratuita</h3>
-          <p class="form-sub">Completa el formulario y te contactamos en menos de 24 horas.</p>
-
+          <h3 class="form-title">Agendar Auditoría</h3>
+          <p class="form-sub">Completá el formulario — te contactamos en menos de 24 horas.</p>
           <form id="audit-form" novalidate>
             <div class="form-row">
               <div class="form-group">
@@ -1700,162 +1360,272 @@
                 <input type="text" id="nombre" name="nombre" placeholder="Tu nombre" required />
               </div>
               <div class="form-group">
-                <label for="negocio">Nombre del negocio</label>
-                <input type="text" id="negocio" name="negocio" placeholder="Tu empresa o marca" />
+                <label for="negocio">Negocio</label>
+                <input type="text" id="negocio" name="negocio" placeholder="Nombre de tu empresa" />
               </div>
             </div>
-
             <div class="form-group">
-              <label for="email">Correo electrónico</label>
+              <label for="email">Email</label>
               <input type="email" id="email" name="email" placeholder="tu@correo.com" required />
             </div>
-
             <div class="form-group">
-              <label for="whatsapp">WhatsApp (con código de país)</label>
+              <label for="whatsapp">WhatsApp</label>
               <input type="tel" id="whatsapp" name="whatsapp" placeholder="+593 99 000 0000" />
             </div>
-
             <div class="form-group">
-              <label for="sector">¿En qué sector opera tu negocio?</label>
+              <label for="sector">Sector</label>
               <select id="sector" name="sector">
-                <option value="" disabled selected>Selecciona una opción</option>
+                <option value="" disabled selected>Selecciona tu industria</option>
                 <option value="retail">Retail / Comercio</option>
                 <option value="servicios">Servicios profesionales</option>
                 <option value="salud">Salud / Bienestar</option>
                 <option value="educacion">Educación / Formación</option>
-                <option value="gastronomia">Gastronomía / Restaurantes</option>
+                <option value="gastronomia">Gastronomía</option>
                 <option value="inmobiliaria">Inmobiliaria</option>
                 <option value="marketing">Marketing / Agencias</option>
                 <option value="ecommerce">E-commerce</option>
                 <option value="otro">Otro</option>
               </select>
             </div>
-
             <div class="form-group">
               <label for="desafio">¿Cuál es tu mayor desafío ahora mismo?</label>
-              <textarea id="desafio" name="desafio" placeholder="Cuéntanos brevemente qué te está frenando..."></textarea>
+              <textarea id="desafio" name="desafio" placeholder="Cuéntanos brevemente qué está frenando tu negocio..."></textarea>
             </div>
-
-            <button type="submit" class="btn btn-primary form-submit">
+            <button type="submit" class="btn btn-primary btn-submit">
               Agendar mi Auditoría Gratuita →
             </button>
-            <p class="form-note">Sin compromiso. Respuesta en menos de 24 horas.</p>
+            <p class="form-note">Sin compromiso · Respuesta en menos de 24 horas</p>
           </form>
         </div>
-
         <div id="form-success">
-          <span class="success-icon">🎉</span>
+          <span style="font-size:3rem !important; display:block !important; margin-bottom:1rem !important;">🎉</span>
           <h3>¡Solicitud recibida!</h3>
-          <p>Gracias por tu confianza.<br />Isaac revisará tu caso y te contactará en menos de 24 horas para coordinar la reunión.</p>
+          <p>Gracias por tu confianza.<br />Isaac revisará tu caso y te contactará pronto para coordinar la reunión.</p>
         </div>
       </div>
 
-      <div class="cta-apoyo fade-up">
-        <p>
-          Sin compromiso.<br />
-          Sin propuestas genéricas.<br />
-          Solo claridad sobre el siguiente paso para hacer crecer tu negocio.
-        </p>
+      <div class="cta-apoyo">
+        <p>Sin compromiso.<br />Sin propuestas genéricas.<br />Solo claridad sobre el siguiente paso para hacer crecer tu negocio.</p>
       </div>
-
     </div>
   </section>
 
   <!-- ============================================================
-       SCRIPTS
+       SCRIPT — IIFE, no ES modules
   ============================================================ -->
   <script>
-    // ── THEME TOGGLE ──────────────────────────────────────────────
-    const html       = document.documentElement;
-    const toggleBtn  = document.getElementById('theme-toggle');
-    const toggleIcon = document.getElementById('toggle-icon');
-    const toggleLbl  = document.getElementById('toggle-label');
+  (function () {
+    "use strict";
 
-    function applyTheme(mode) {
-      if (mode === 'light') {
-        html.classList.add('light');
-        toggleIcon.textContent = '🌙';
-        toggleLbl.textContent  = 'Modo Oscuro';
-      } else {
-        html.classList.remove('light');
-        toggleIcon.textContent = '☀️';
-        toggleLbl.textContent  = 'Modo Claro';
-      }
+    function safe(fn, name) {
+      try { fn(); } catch (e) { console.warn("[" + name + "]", e); }
     }
 
-    // Restore saved preference (default: dark)
-    const saved = localStorage.getItem('theme') || 'dark';
-    applyTheme(saved);
+    // ── THEME ──────────────────────────────────────────────────
+    function initTheme() {
+      var html = document.documentElement;
+      var btn  = document.getElementById("theme-toggle");
+      var icon = document.getElementById("ti");
+      var lbl  = document.getElementById("tl");
 
-    toggleBtn.addEventListener('click', () => {
-      const next = html.classList.contains('light') ? 'dark' : 'light';
-      applyTheme(next);
-      localStorage.setItem('theme', next);
-    });
-
-    // ── FAQ accordion ─────────────────────────────────────────────
-    document.querySelectorAll('.faq-trigger').forEach(btn => {
-      btn.addEventListener('click', () => {
-        const item = btn.closest('.faq-item');
-        const isOpen = item.classList.contains('open');
-        document.querySelectorAll('.faq-item').forEach(i => i.classList.remove('open'));
-        if (!isOpen) item.classList.add('open');
-      });
-    });
-
-    // Scroll fade-up
-    const observer = new IntersectionObserver((entries) => {
-      entries.forEach(e => {
-        if (e.isIntersecting) {
-          e.target.classList.add('visible');
-          observer.unobserve(e.target);
+      function apply(m) {
+        if (m === "light") {
+          html.classList.add("light");
+          icon.textContent = "🌙";
+          lbl.textContent  = "Modo Oscuro";
+        } else {
+          html.classList.remove("light");
+          icon.textContent = "☀️";
+          lbl.textContent  = "Modo Claro";
         }
-      });
-    }, { threshold: 0.12 });
-
-    document.querySelectorAll('.fade-up').forEach(el => observer.observe(el));
-
-    // Form submit
-    document.getElementById('audit-form').addEventListener('submit', function(e) {
-      e.preventDefault();
-
-      const nombre  = document.getElementById('nombre').value.trim();
-      const email   = document.getElementById('email').value.trim();
-
-      if (!nombre || !email) {
-        const firstEmpty = !nombre
-          ? document.getElementById('nombre')
-          : document.getElementById('email');
-        firstEmpty.style.borderColor = 'var(--red)';
-        firstEmpty.focus();
-        setTimeout(() => { firstEmpty.style.borderColor = ''; }, 2000);
-        return;
       }
 
-      // Build WhatsApp message
-      const negocio  = document.getElementById('negocio').value.trim();
-      const whatsapp = document.getElementById('whatsapp').value.trim();
-      const sector   = document.getElementById('sector').value;
-      const desafio  = document.getElementById('desafio').value.trim();
+      apply(localStorage.getItem("theme") || "dark");
+      btn.addEventListener("click", function () {
+        var next = html.classList.contains("light") ? "dark" : "light";
+        apply(next);
+        localStorage.setItem("theme", next);
+      });
+    }
 
-      const msg = encodeURIComponent(
-        `Hola Isaac, quiero agendar mi Auditoría de Crecimiento con IA.\n\n` +
-        `Nombre: ${nombre}\n` +
-        `Negocio: ${negocio || 'No indicado'}\n` +
-        `Email: ${email}\n` +
-        `Sector: ${sector || 'No indicado'}\n` +
-        `Desafío: ${desafio || 'No indicado'}`
-      );
+    // ── MOUSE GRADIENT ────────────────────────────────────────
+    function initMouse() {
+      if (matchMedia("(hover: none)").matches) return;
+      var rx = 50, ry = 50, tx = 50, ty = 50;
 
-      // Show success state
-      document.getElementById('form-fields').style.display = 'none';
-      document.getElementById('form-success').style.display = 'block';
+      document.addEventListener("mousemove", function (e) {
+        tx = (e.clientX / innerWidth)  * 100;
+        ty = (e.clientY / innerHeight) * 100;
+      });
 
-      // Open WhatsApp after short delay
-      setTimeout(() => {
-        window.open(`https://wa.me/593988422378?text=${msg}`, '_blank');
-      }, 800);
+      (function tick() {
+        rx += (tx - rx) * 0.06;
+        ry += (ty - ry) * 0.06;
+        document.documentElement.style.setProperty("--mx", rx.toFixed(2) + "%");
+        document.documentElement.style.setProperty("--my", ry.toFixed(2) + "%");
+        requestAnimationFrame(tick);
+      })();
+    }
+
+    // ── REVEAL ────────────────────────────────────────────────
+    function initReveal() {
+      var els = document.querySelectorAll(".reveal");
+      if (!IntersectionObserver || !els.length) {
+        els.forEach(function (e) { e.classList.add("is-visible"); });
+        return;
+      }
+      var io = new IntersectionObserver(function (entries) {
+        entries.forEach(function (en) {
+          if (en.isIntersecting) { en.target.classList.add("is-visible"); io.unobserve(en.target); }
+        });
+      }, { threshold: 0.04, rootMargin: "0px 0px -3% 0px" });
+
+      els.forEach(function (el) { io.observe(el); });
+
+      setTimeout(function () {
+        document.querySelectorAll(".reveal:not(.is-visible)").forEach(function (el) {
+          if (el.getBoundingClientRect().top < innerHeight) el.classList.add("is-visible");
+        });
+      }, 6000);
+    }
+
+    // ── TILT ──────────────────────────────────────────────────
+    function initTilt() {
+      if (matchMedia("(hover: none)").matches) return;
+      document.querySelectorAll(".oferta-card").forEach(function (card) {
+        var glow = card.querySelector(".card-glow");
+
+        card.addEventListener("mousemove", function (e) {
+          var r  = card.getBoundingClientRect();
+          var cx = (e.clientX - r.left) / r.width  - 0.5;
+          var cy = (e.clientY - r.top)  / r.height - 0.5;
+          card.style.transition = "box-shadow 0.3s, transform 0.12s";
+          card.style.transform  = "perspective(900px) rotateX(" + (-cy * 7).toFixed(1) + "deg) rotateY(" + (cx * 7).toFixed(1) + "deg) translateZ(6px)";
+          if (glow) { glow.style.left = (e.clientX - r.left) + "px"; glow.style.top = (e.clientY - r.top) + "px"; }
+        });
+
+        card.addEventListener("mouseleave", function () {
+          card.style.transition = "transform 0.55s var(--ease), box-shadow 0.3s";
+          card.style.transform  = "perspective(900px) rotateX(0deg) rotateY(0deg) translateZ(0)";
+        });
+      });
+    }
+
+    // ── MAGNETIC BUTTONS ──────────────────────────────────────
+    function initMagnetic() {
+      if (matchMedia("(hover: none)").matches) return;
+      document.querySelectorAll(".btn-primary").forEach(function (btn) {
+        btn.addEventListener("mousemove", function (e) {
+          var r = btn.getBoundingClientRect();
+          var dx = (e.clientX - r.left - r.width  / 2) * 0.16;
+          var dy = (e.clientY - r.top  - r.height / 2) * 0.16;
+          btn.style.transform = "translate(" + dx.toFixed(1) + "px," + (dy - 2).toFixed(1) + "px)";
+        });
+        btn.addEventListener("mouseleave", function () { btn.style.transform = ""; });
+      });
+    }
+
+    // ── FAQ ───────────────────────────────────────────────────
+    function initFaq() {
+      document.querySelectorAll(".faq-btn").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          var item = btn.closest(".faq-item");
+          var open = item.classList.contains("open");
+          document.querySelectorAll(".faq-item").forEach(function (i) { i.classList.remove("open"); });
+          if (!open) item.classList.add("open");
+        });
+      });
+    }
+
+    // ── ANCHORS ───────────────────────────────────────────────
+    function initAnchors() {
+      document.addEventListener("click", function (e) {
+        var a = e.target.closest('a[href^="#"]');
+        if (!a) return;
+        var id = a.getAttribute("href");
+        if (!id || id === "#") return;
+        var t = document.querySelector(id);
+        if (!t) return;
+        e.preventDefault();
+        window.scrollTo({ top: t.getBoundingClientRect().top + scrollY - 24, behavior: "smooth" });
+      });
+    }
+
+    // ── FORM ──────────────────────────────────────────────────
+    function initForm() {
+      var form = document.getElementById("audit-form");
+      if (!form) return;
+
+      form.addEventListener("submit", function (e) {
+        e.preventDefault();
+        var nombre = document.getElementById("nombre").value.trim();
+        var email  = document.getElementById("email").value.trim();
+
+        function err(el) {
+          el.style.borderColor = "var(--red)";
+          el.focus();
+          setTimeout(function () { el.style.borderColor = ""; }, 2500);
+        }
+
+        if (!nombre) { err(document.getElementById("nombre")); return; }
+        if (!email)  { err(document.getElementById("email"));  return; }
+
+        var negocio = document.getElementById("negocio").value.trim();
+        var sector  = document.getElementById("sector").value;
+        var desafio = document.getElementById("desafio").value.trim();
+
+        var msg = encodeURIComponent(
+          "Hola Isaac, quiero agendar mi Auditoría de Crecimiento con IA.\n\n" +
+          "Nombre: "  + nombre  + "\n" +
+          "Negocio: " + (negocio || "No indicado") + "\n" +
+          "Email: "   + email   + "\n" +
+          "Sector: "  + (sector || "No indicado") + "\n" +
+          "Desafío: " + (desafio || "No indicado")
+        );
+
+        document.getElementById("form-fields").style.display = "none";
+        document.getElementById("form-success").style.display = "block";
+        setTimeout(function () { window.open("https://wa.me/593988422378?text=" + msg, "_blank"); }, 800);
+      });
+    }
+
+    // ── GSAP STAGGER (si carga) ────────────────────────────────
+    function initGsap() {
+      if (!window.gsap || !window.ScrollTrigger) return;
+      gsap.registerPlugin(ScrollTrigger);
+      gsap.utils.toArray(".paso").forEach(function (el, i) {
+        gsap.fromTo(el,
+          { opacity: 0, x: -18 },
+          { opacity: 1, x: 0, duration: 0.65,
+            scrollTrigger: { trigger: el, start: "top 88%", toggleActions: "play none none none" },
+            delay: i * 0.05 }
+        );
+      });
+    }
+
+    // ── BOOT ──────────────────────────────────────────────────
+    function boot() {
+      safe(initTheme,    "initTheme");
+      safe(initMouse,    "initMouse");
+      safe(initReveal,   "initReveal");
+      safe(initFaq,      "initFaq");
+      safe(initForm,     "initForm");
+      safe(initAnchors,  "initAnchors");
+    }
+
+    if (document.readyState === "loading") {
+      document.addEventListener("DOMContentLoaded", boot);
+    } else {
+      boot();
+    }
+
+    window.addEventListener("load", function () {
+      safe(initTilt,     "initTilt");
+      safe(initMagnetic, "initMagnetic");
+      safe(initGsap,     "initGsap");
     });
+
+  })();
   </script>
 </body>
 </html>
